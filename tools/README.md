@@ -97,6 +97,19 @@ The request leaves the sampling temperature to the provider unless
 `--temperature` is given; pass `--temperature 0` to repeat an earlier
 temperature-0 run of a non-reasoning model under the same settings.
 
+Each completed answer prints a live `[gen x/N]` progress line (output/reasoning
+tokens, cost, and failure count). Optional flags for long reasoning runs:
+
+- `--stream`: stream SSE completions (with `stream_options.include_usage`) so
+  OpenRouter keepalives hold long reasoning requests open and dropped sockets
+  time out and retry quickly.
+- `--live-judge`: grade each completed valid answer in parallel as it arrives
+  using `evaluate_answers.py` (default: `openai/gpt-6-luna` at `max` effort),
+  printing live `[judge x/N]` scores and running Overall / Part 1 / Part 2
+  percentages, and writing the standard score JSONL + `.metadata.json`.
+- `--openrouter-provider <slug>` (repeatable): pin OpenRouter routing to
+  specific provider tag(s) with `allow_fallbacks: false`.
+
 The runner writes public answer JSONL, a redacted raw audit log, and a
 validation report under the selected output directory. Audit an existing run
 without making network requests:

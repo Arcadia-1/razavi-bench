@@ -258,6 +258,92 @@ class DirectQaOpenRouterTests(unittest.TestCase):
             for forbidden in ("minimax_vela_sdk", "VELA_TOKEN", "/home/", "vela_model_id"):
                 self.assertNotIn(forbidden, source)
 
+    def test_stream_flag_and_stream_error_handling(self) -> None:
+        body = COMMON.payload("google/example", [{"type": "text", "text": "q"}], "high", 128, "openrouter", stream=True)
+        self.assertTrue(body["stream"])
+        self.assertEqual(body["stream_options"], {"include_usage": True})
+        err_events = [b'data: {"error":{"message":"upstream failure"}}\n']
+        response = mock.MagicMock()
+        response.__enter__.return_value = iter(err_events)
+        with mock.patch.object(COMMON.urllib.request, "urlopen", return_value=response):
+            result = DIRECT.call_model("https://openrouter.ai/api/v1/chat/completions", "not-a-real-key", body, 5, 1)
+        self.assertFalse(result["ok"])
+        self.assertIn("stream error", result["error"])
+
+    def test_execute_live_judge_and_provider_routing(self) -> None:
+        task_slug = "part1-001-double-length-and-width-mosfet-its-intrinsic"
+        captured_bodies: list[dict] = []
+
+        def fake_call_model(url, key, body, timeout, retries):
+            captured_bodies.append(body)
+            return {
+                "ok": True,
+                "answer": "Intrinsic gain stays constant.",
+                "finish_reason": "stop",
+                "response_model": "google/example",
+                "usage": {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30, "cost": 0.01},
+                "attempts": [{"attempt": 1, "status": 200, "finish_reason": "stop", "usage": {"total_tokens": 30}}],
+                "error": None,
+            }
+
+        fake_judge = {
+            "score_0_to_4": 4,
+            "score_0_to_1": 1.0,
+            "rationale": "Correct.",
+            "parse_error": "",
+            "judge_usage": {"total_tokens": 50},
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            args = argparse.Namespace(
+                repo_root=DIRECT.REPO_ROOT,
+                output_dir=output,
+                output_prefix="example",
+                model="google/example",
+                model_name="Example",
+                model_family="google",
+                experiment="2026-12-02-test",
+                run_date="2026-12-02",
+                task_slug=[task_slug],
+                rollout=[1],
+                provider="openrouter",
+                base_url="https://openrouter.ai/api",
+                effort="high",
+                skip_effort_check=True,
+                max_tokens=1024,
+                temperature=None,
+                timeout=30,
+                concurrency=1,
+                max_retries=1,
+                resume=False,
+                stream=True,
+                openrouter_provider=["google-vertex/global"],
+                live_judge=True,
+                judge_model="openai/gpt-6-luna",
+                judge_effort="max",
+                judge_api_url="https://openrouter.ai/api/v1/chat/completions",
+                judge_api_key_env="OPENROUTER_API_KEY",
+                judge_concurrency=1,
+                judge_timeout=30,
+                judge_max_tokens=1024,
+                judge_output=None,
+            )
+            with mock.patch.dict(DIRECT.os.environ, {"OPENROUTER_API_KEY": "not-a-real-key"}), \
+                 mock.patch.object(DIRECT, "call_model", side_effect=fake_call_model), \
+                 mock.patch.object(DIRECT.EVAL, "call_judge_with_retries", return_value=fake_judge):
+                report = DIRECT.execute(args)
+            self.assertEqual(report["status"], "pass")
+            self.assertEqual(captured_bodies[0]["provider"], {"only": ["google-vertex/global"], "allow_fallbacks": False})
+            self.assertTrue(captured_bodies[0]["stream"])
+            self.assertEqual(report["live_judge"]["scored"], 1)
+            self.assertEqual(report["live_judge"]["score_percent"], 100.0)
+            scores_path = Path(report["live_judge"]["scores_path"])
+            self.assertTrue(scores_path.is_file())
+            self.assertTrue(Path(report["live_judge"]["metadata_path"]).is_file())
+            rows = DIRECT.read_jsonl(scores_path)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["score_0_to_4"], 4)
+
 
 if __name__ == "__main__":
     unittest.main()

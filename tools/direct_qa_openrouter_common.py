@@ -115,7 +115,7 @@ NEMOTRON_THINKING = {
 }
 
 
-def payload(model: str, content: list[dict[str, Any]], effort: str, max_tokens: int, provider: str = "openrouter") -> dict[str, Any]:
+def payload(model: str, content: list[dict[str, Any]], effort: str, max_tokens: int, provider: str = "openrouter", stream: bool = False) -> dict[str, Any]:
     value: dict[str, Any] = {
         "model": model,
         "messages": [{"role": "user", "content": content}],
@@ -123,7 +123,7 @@ def payload(model: str, content: list[dict[str, Any]], effort: str, max_tokens: 
         "stream": False,
     }
     value.update(PROVIDERS.get(provider, {}).get("sampling", {}))
-    if PROVIDERS.get(provider, {}).get("stream"):
+    if stream or PROVIDERS.get(provider, {}).get("stream"):
         value["stream"] = True
         value["stream_options"] = {"include_usage": True}
     if effort != "default":
@@ -224,6 +224,8 @@ def post_stream(url: str, key: str, body: dict[str, Any], timeout: int) -> dict[
             if data == "[DONE]":
                 break
             event = json.loads(data)
+            if "error" in event:
+                raise http.client.HTTPException(f"stream error: {event['error']}")
             model = event.get("model") or model
             usage = event.get("usage") or usage
             for choice in event.get("choices") or []:
