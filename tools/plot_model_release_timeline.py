@@ -5,7 +5,7 @@ import argparse
 import csv
 import json
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import matplotlib
@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INDEX = ROOT / "docs/data/direct_qa/index.json"
 DEFAULT_DATES = ROOT / "docs/data/direct_qa/model_release_dates.csv"
 DEFAULT_DATE_JSON = ROOT / "docs/data/direct_qa/model_release_dates.json"
+DEFAULT_OPEN_WEIGHTS = ROOT / "docs/data/direct_qa/open_weights.json"
 DEFAULT_OUTPUT = ROOT / "docs/assets/direct_qa_score_vs_release_date.png"
 
 PROVIDER_STYLE = {
@@ -206,7 +207,8 @@ def plot(rows: list[dict[str, object]], output: Path) -> None:
         figsize=(20, 15),
         dpi=180,
     )
-    timeline_end = date(2026, 10, 31)
+    max_release = max(row["release_date"] for row in rows)
+    timeline_end = max(date(2026, 10, 31), max_release + timedelta(days=20))
     ax.set_xlim(date(2024, 4, 15), timeline_end)
     ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[3, 6, 9, 12]))
     style_axis(ax)
@@ -235,6 +237,35 @@ def plot(rows: list[dict[str, object]], output: Path) -> None:
         alpha=0.85,
         zorder=2,
     )
+
+    open_weights = set(json.loads(DEFAULT_OPEN_WEIGHTS.read_text(encoding="utf-8"))) if DEFAULT_OPEN_WEIGHTS.exists() else set()
+    open_best_by_date: dict[date, dict[str, object]] = {}
+    for row in rows:
+        if row["model_key"] not in open_weights:
+            continue
+        release_date = row["release_date"]
+        previous = open_best_by_date.get(release_date)
+        if previous is None or row["score"] > previous["score"]:
+            open_best_by_date[release_date] = row
+    open_frontier = []
+    open_running = float("-inf")
+    for row in sorted(open_best_by_date.values(), key=lambda item: item["release_date"]):
+        if row["score"] > open_running:
+            open_frontier.append(row)
+            open_running = float(row["score"])
+    if open_frontier:
+        of_dates = [row["release_date"] for row in open_frontier] + [timeline_end]
+        of_scores = [row["score"] for row in open_frontier] + [open_running]
+        ax.step(
+            of_dates,
+            of_scores,
+            where="post",
+            color="#0D9488",
+            linewidth=1.9,
+            linestyle="-",
+            alpha=0.82,
+            zorder=2.5,
+        )
 
     for row in rows:
         _, color = PROVIDER_STYLE[str(row["provider"])]
@@ -275,6 +306,11 @@ def plot(rows: list[dict[str, object]], output: Path) -> None:
         Line2D([0], [0], color="#64748B", linewidth=2.0,
                linestyle=(0, (5, 4)), label="Score frontier")
     )
+    if open_frontier:
+        providers.append(
+            Line2D([0], [0], color="#0D9488", linewidth=1.9,
+                   linestyle="-", label="Open-weights frontier")
+        )
     legend = ax.legend(
         handles=providers,
         loc="upper left",

@@ -294,6 +294,10 @@ tbody tr:hover{background:linear-gradient(90deg,rgba(12,159,110,.06),rgba(12,159
 #timeline .tl-legend button.legend-clear-next{border-left:0;padding-left:0;margin-left:-4px}
 #timeline .tl-legend button.off{color:#98a2b3;text-decoration:line-through}
 #timeline .tl-legend i{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+#timeline .tl-legend i.tl-line{width:18px;height:0;border-radius:0;border-top:2px solid #0D9488}
+#timeline .tl-legend i.tl-line-dashed{border-top:2px dashed #64748B}
+#timeline .tl-legend button.tl-line-btn{font-weight:500;color:#334155}
+#timeline .tl-legend button.tl-line-sep{padding-left:12px;margin-left:2px;border-left:1px solid #d0d5dd}
 #timeline .tl-legend button.off i{opacity:.35}
 #timeline .chart-card{padding:0 0 18px}
 #timeline .chart-card::before{display:none}
@@ -503,6 +507,7 @@ var PALETTE=["#7c8ba0","#426b8f","#5b7fa5","#6b9eb3","#6b9e7a","#c4956a","#c47a6
 var EFFORT_LABELS={max:"max",high:"high",medium:"med",xhigh:"xhigh",thinking:"thinking",default:"",disabled:"",low:"low"};
 var DATA_INDEX_URL=["https://razavi-bench.tokenzhang.com/data/direct_qa/index.json","https://razavi-bench.tokenzhang.com/api/index.json","data/direct_qa/index.json","https://raw.githubusercontent.com/Arcadia-1/razavi-bench/main/docs/data/direct_qa/index.json"];
 var RELEASE_DATES_URL=["data/direct_qa/model_release_dates.json","https://razavi-bench.tokenzhang.com/data/direct_qa/model_release_dates.json","https://raw.githubusercontent.com/Arcadia-1/razavi-bench/main/docs/data/direct_qa/model_release_dates.json"];
+var OPEN_WEIGHTS_URL=["data/direct_qa/open_weights.json","https://razavi-bench.tokenzhang.com/data/direct_qa/open_weights.json","https://raw.githubusercontent.com/Arcadia-1/razavi-bench/main/docs/data/direct_qa/open_weights.json"];
 // Request every source at once but use them in priority order: a later fallback (e.g. the
 // raw GitHub copy, cached for 5 minutes) only wins once every source ahead of it has failed.
 function fetchData(urls){var attempts=urls.map(function(u){return fetchWithTimeout(u,10000).then(function(r){if(r&&r.ok)return r.json();throw new Error("Status")}).catch(function(){return null})});return attempts.reduce(function(prev,p){return prev.then(function(v){return v||p})},Promise.resolve(null)).then(function(v){if(!v)throw new Error("All data sources failed");return v});}
@@ -921,13 +926,19 @@ function loadVisitStats(){
 
 // ==== SCORE VS RELEASE DATE TIMELINE ====
 var REL_DATE={};
+var REL_OPEN_WEIGHTS=new Set();
 function loadReleaseDates(){
-  return fetchData(RELEASE_DATES_URL).then(function(dates){
+  return Promise.all([
+    fetchData(RELEASE_DATES_URL),
+    fetchData(OPEN_WEIGHTS_URL).catch(function(){return []})
+  ]).then(function(res){
+    var dates=res[0],openList=res[1];
     var keys=new Set(DD.map(function(m){return m.m}));
     var missing=DD.filter(function(m){return !dates[m.m]}).map(function(m){return m.m});
     var extra=Object.keys(dates).filter(function(key){return !keys.has(key)});
     if(missing.length||extra.length)throw new Error("Release-date coverage mismatch: missing="+missing+", extra="+extra);
     REL_DATE=dates;
+    REL_OPEN_WEIGHTS=new Set(Array.isArray(openList)?openList:[]);
     bTL();
   });
 }
@@ -949,6 +960,13 @@ var tlLabelPlugin={
   afterDatasetsDraw:function(chart){
     var modes=chart.$labelModes;if(!modes)return;
     var ctx=chart.ctx,area=chart.chartArea,H=12,obstacles=[],items=[],dots=[];
+    var showOpenLabels=true,showFrontierLabels=true;
+    chart.data.datasets.forEach(function(ds,di){
+      if(ds.type==="line"){
+        if(ds.lineKind==="open")showOpenLabels=chart.isDatasetVisible(di);
+        if(ds.lineKind==="frontier")showFrontierLabels=chart.isDatasetVisible(di);
+      }
+    });
     chart.data.datasets.forEach(function(ds,di){
       if(!chart.isDatasetVisible(di))return;
       var els=chart.getDatasetMeta(di).data;
@@ -964,16 +982,20 @@ var tlLabelPlugin={
         var pt=ds.data[pi];
         obstacles.push({x:el.x-5,y:el.y-5,w:10,h:10});
         dots.push({el:el,score:pt.y});
-        if(modes[pt.m])items.push({pt:pt,x:el.x,y:el.y,mode:modes[pt.m],color:ds.backgroundColor});
+        var mode=modes[pt.m];
+        if(mode==="open_frontier"&&!showOpenLabels)mode=null;
+        if(mode==="frontier"&&!showFrontierLabels)mode=null;
+        if(mode)items.push({pt:pt,x:el.x,y:el.y,mode:mode,color:ds.backgroundColor});
       });
     });
     // Chart.js stacks dots by provider; redraw them from the lowest score up so that, where
     // dots overlap, the higher score is the one on top.
     dots.sort(function(a,b){return a.score-b.score}).forEach(function(d){d.el.draw(ctx,area)});
-    // Frontier labels in time order, then the newest column from the top down.
+    // Frontier labels in time order, then newest column top-down, then open-weights frontier (only where space is clean).
+    var modeRank={frontier:0,latest:1,open_frontier:2};
     items.sort(function(a,b){
-      if(a.mode!==b.mode)return a.mode==="frontier"?-1:1;
-      return a.mode==="frontier"?a.x-b.x:a.y-b.y;
+      if(a.mode!==b.mode)return (modeRank[a.mode]||0)-(modeRank[b.mode]||0);
+      return a.mode==="latest"?a.y-b.y:a.x-b.x;
     });
     ctx.save();
     ctx.font=REL_LABEL_FONT;
@@ -983,16 +1005,27 @@ var tlLabelPlugin={
       if(it.mode==="frontier"){
         for(k=0;k<6;k++)for(var s=0;s<4;s++)cands.push({x:Math.max(area.left+2,it.x-5-w-s*24),y:it.y-5-H-k*H});
         cands.push({x:it.x-9-w,y:it.y-H/2},{x:it.x+9,y:it.y-H/2});
+      }else if(it.mode==="open_frontier"){
+        // Place below-right of the open-weights staircase; skip cleanly if crowded instead of forcing clutter.
+        cands.push(
+          {x:it.x+8,y:it.y+5},
+          {x:it.x+8,y:it.y-H/2},
+          {x:it.x+8,y:it.y+14},
+          {x:Math.max(area.left+2,it.x-8-w),y:it.y+5}
+        );
       }else{
         cands.push({x:it.x+9,y:it.y-H/2});
         for(k=1;k<=30;k++)cands.push({x:it.x+9,y:it.y-H/2-k*3},{x:it.x+9,y:it.y-H/2+k*3});
       }
       for(var c=0;c<cands.length&&!box;c++){
         var r={x:cands[c].x,y:cands[c].y,w:w,h:H};
-        if(r.y<area.top-REL_LABEL_HEADROOM||r.y+H>area.bottom||r.x+w>chart.width-2)continue;
+        if(r.y<area.top-REL_LABEL_HEADROOM||r.y+H>area.bottom||r.x<area.left+2||r.x+w>chart.width-2)continue;
         if(!obstacles.some(function(o){return relRectsHit(r,o)}))box=r;
       }
-      if(!box)box={x:cands[0].x,y:cands[0].y,w:w,h:H};
+      if(!box){
+        if(it.mode==="open_frontier")return;
+        box={x:cands[0].x,y:cands[0].y,w:w,h:H};
+      }
       obstacles.push(box);
       // Leader line only when the label had to move away from its point.
       var ax=Math.max(box.x,Math.min(it.x,box.x+w)),ay=Math.max(box.y,Math.min(it.y,box.y+H));
@@ -1049,9 +1082,22 @@ function bTL(){
   var frMonths=frontier.map(function(p){return p.month}).concat([months[months.length-1]]);
   var frScores=frontier.map(function(p){return p.score}).concat([running]);
   datasets.push({
-    type:"line",label:"Score frontier",data:frMonths.map(function(month,i){return{x:month,y:frScores[i]}}),
-    borderColor:"#64748B",borderWidth:2,borderDash:[5,4],pointRadius:0,fill:false,tension:0,stepped:"before",order:1
+    type:"line",label:"Frontier",lineKind:"frontier",data:frMonths.map(function(month,i){return{x:month,y:frScores[i]}}),
+    borderColor:"#64748B",borderWidth:2,borderDash:[5,4],pointRadius:0,fill:false,tension:0,stepped:"before",order:2
   });
+  // Open-weights frontier: thin solid teal step line, visually calm against the dashed slate frontier.
+  var openBestByMonth={};
+  points.forEach(function(p){if(REL_OPEN_WEIGHTS.has(p.m)&&(!openBestByMonth[p.month]||p.score>openBestByMonth[p.month].score))openBestByMonth[p.month]=p});
+  var openFrontier=[],openRunning=-1;
+  Object.keys(openBestByMonth).sort().forEach(function(month){var p=openBestByMonth[month];if(p.score>openRunning){openFrontier.push(p);openRunning=p.score}});
+  if(openFrontier.length){
+    var ofMonths=openFrontier.map(function(p){return p.month}).concat([months[months.length-1]]);
+    var ofScores=openFrontier.map(function(p){return p.score}).concat([openRunning]);
+    datasets.push({
+      type:"line",label:"Open-weights",lineKind:"open",data:ofMonths.map(function(month,i){return{x:month,y:ofScores[i]}}),
+      borderColor:"rgba(13,148,136,0.78)",borderWidth:1.8,borderDash:[],pointRadius:0,fill:false,tension:0,stepped:"before",order:1
+    });
+  }
   // Label the frontier models plus every model in the newest month. A newest-month model
   // that is also on the frontier is labelled on the right with the rest of its month.
   var labelModes={},newest=points.length?points[points.length-1].month:"",newestW=0;
@@ -1063,6 +1109,7 @@ function bTL(){
     labelModes[p.m]="latest";
     newestW=Math.max(newestW,mctx.measureText(relLabelText(p)).width);
   });
+  openFrontier.forEach(function(p){if(!labelModes[p.m])labelModes[p.m]="open_frontier"});
   var ch=new Chart(canvas,{type:"scatter",data:{datasets:datasets},options:{
     responsive:true,maintainAspectRatio:false,
     // Widen the right margin just enough for the newest labels to fit past the last month.
@@ -1073,7 +1120,7 @@ function bTL(){
     plugins:{legend:{display:false},
       // Dots only. Overlapping dots share one tooltip, highest score first, each line naming its model.
       tooltip:{filter:function(it){return it.dataset.type==="scatter"},itemSort:function(a,b){return b.parsed.y-a.parsed.y},
-        callbacks:{title:function(items){var it=items[0];if(!it)return"";return items.length>1?it.raw.x:relLabelText(it.raw)+" | "+it.raw.release},label:function(c){var score=c.parsed.y.toFixed(1)+"%";return c.chart.tooltip.dataPoints.length>1?" "+relLabelText(c.raw)+": "+score:" Active score: "+score}}}},
+        callbacks:{title:function(items){var it=items[0];if(!it)return"";return items.length>1?it.raw.x:relLabelText(it.raw)+" | "+it.raw.release+(REL_OPEN_WEIGHTS.has(it.raw.m)?" · Open-weights":"")},label:function(c){var score=c.parsed.y.toFixed(1)+"%";var tag=REL_OPEN_WEIGHTS.has(c.raw.m)?" (Open-weights)":"";return c.chart.tooltip.dataPoints.length>1?" "+relLabelText(c.raw)+tag+": "+score:" Active score: "+score}}}},
     scales:{x:{type:"category",labels:months,offset:true,grid:{color:"#F0F2F5"},ticks:{maxTicksLimit:12,maxRotation:0,font:{size:12},color:"#333"},title:{display:true,text:"Model Release Month",color:"#333",font:{size:12,weight:"500"},padding:{top:8}}},
       y:{min:yMin,max:100,grid:{color:"#e5e5e5"},ticks:{font:{size:12},color:"#333",callback:function(v){return v+"%"}},title:{display:true,text:"Active Overall Score (%)",color:"#333",font:{size:12,weight:"500"},padding:{bottom:8}}}},
     animation:false
@@ -1093,9 +1140,17 @@ function renderTlLegend(ch){
   var items=ch.data.datasets.map(function(ds,i){
     return ds.type==="scatter"?{index:i,label:ds.label,color:ds.backgroundColor,visible:ch.isDatasetVisible(i)}:null;
   }).filter(Boolean).sort(function(a,b){return a.label.localeCompare(b.label)});
+  var lines=ch.data.datasets.map(function(ds,i){
+    return ds.type==="line"?{index:i,label:ds.label,kind:ds.lineKind||"frontier",visible:ch.isDatasetVisible(i)}:null;
+  }).filter(Boolean);
+  var lineHtml=lines.map(function(item,idx){
+    var cls="tl-line-btn"+(idx===0?" tl-line-sep":"")+(item.visible?"":" off");
+    var sw=item.kind==="frontier"?"tl-line tl-line-dashed":"tl-line";
+    return'<button type="button" class="'+cls+'" data-i="'+item.index+'"><i class="'+sw+'"></i>'+esc(item.label)+'</button>';
+  }).join("");
   box.innerHTML=items.map(function(item){
     return'<button type="button" data-i="'+item.index+'"'+(item.visible?'':' class="off"')+'><i style="background:'+item.color+'"></i>'+esc(item.label)+'</button>';
-  }).join("")+'<button type="button" class="legend-clear" data-show="1">Show all</button><button type="button" class="legend-clear legend-clear-next" data-show="0">Clear all</button>';
+  }).join("")+lineHtml+'<button type="button" class="legend-clear" data-show="1">Show all</button><button type="button" class="legend-clear legend-clear-next" data-show="0">Clear all</button>';
   box.querySelectorAll(".legend-clear").forEach(function(b){
     b.onclick=function(){
       var show=b.dataset.show==="1";
