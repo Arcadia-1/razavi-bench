@@ -6,6 +6,7 @@ Notable changes to Razavi-Bench, newest first, by commit date.
 
 1. Added GPT-6.2 Sol (released 2026-11-17) at 92.7% (Part 1 99.2%, Part 2 82.9%), ninth overall.
 2. Added Gemini 4 Neon (released 2026-11-18) at 97.5% (Part 1 99.2%, Part 2 95.0%), third overall.
+3. Added Qwen 4 Max (released 2026-11-16) at 86.7% (Part 1 97.5%, Part 2 70.4%), up 5.3 points from Qwen 3.8 Max.
 
 ## 2026-11-10
 

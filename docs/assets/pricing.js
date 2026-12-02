@@ -75,6 +75,7 @@ var PRICE={
   qwen_37_plus:[0.32,1.28,0.064],
   qwen_38_27b:[0.15,1.875,0.0375],
   qwen_38_max:[2,6,0.25],
+  qwen_4_max:[1.425,4.275,0.07125],
   step_37_flash:[0.2,1.15,0.04]
 };
 // Self-hosted checkpoints are priced at OpenRouter's list price for the same model, like every other entry.
