@@ -2,6 +2,10 @@
 
 Notable changes to Razavi-Bench, newest first, by commit date.
 
+## 2026-12-02
+
+1. Added GPT-6.2 Sol (released 2026-11-17) at 92.7% (Part 1 99.2%, Part 2 82.9%), ninth overall.
+
 ## 2026-11-10
 
 1. Reran every leaderboard entry with only the question text and its figure, at each model's highest reasoning effort and max_tokens at its output limit; scores fell 6.0 points on average.
