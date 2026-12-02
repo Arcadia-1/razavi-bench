@@ -4,8 +4,7 @@ Notable changes to Razavi-Bench, newest first, by commit date.
 
 ## 2026-12-03
 
-1. Added MiniMax M4 at 94.3% (Part 1 99.4%, Part 2 86.7%), seventh overall, first among open-weights models, and up 21.7 points over MiniMax M3.1 Flash.
-2. Added an Open-weights frontier line to the release timeline chart and corrected GLM 5.4's release date to 2026-11-23.
+1. Added an Open-weights frontier line to the release timeline chart and corrected GLM 5.4's release date to 2026-11-23.
 
 ## 2026-12-02
 
