@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://razavi-bench.tokenzhang.com"><strong>Website &amp; Leaderboard</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://arxiv.org/abs/2611.20935"><strong>Paper (arXiv:2611.20935)</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://huggingface.co/datasets/Arcadia-2026/razavi-bench"><strong>Dataset (Hugging Face)</strong></a>
+  <a href="https://razavi-bench.tokenzhang.com"><img src="https://img.shields.io/badge/Website-Leaderboard-0c9f6e?style=flat-square&logo=googlechrome&logoColor=white" alt="Website & Leaderboard"></a>
+  <a href="https://arxiv.org/abs/2611.20935"><img src="https://img.shields.io/badge/arXiv-2611.20935-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv:2611.20935"></a>
+  <a href="https://huggingface.co/datasets/Arcadia-2026/razavi-bench"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffd21e?style=flat-square&logo=huggingface&logoColor=000" alt="Hugging Face Dataset"></a>
+  <a href="https://razavi-bench.tokenzhang.com/#tasks"><img src="https://img.shields.io/badge/Tasks-50%20Multimodal-2563eb?style=flat-square" alt="50 Multimodal Tasks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-Apache%202.0-64748b?style=flat-square" alt="Code License: Apache-2.0"></a>
 </p>
 
 ---
