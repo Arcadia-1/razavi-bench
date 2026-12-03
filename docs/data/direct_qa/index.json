@@ -1562,7 +1562,7 @@
       "provider": "minimax",
       "evaluation_model_ids": [],
       "thinking_effort": "max",
-      "configuration_note": "MiniMax M4 answered the 50 tasks in three rollouts through MiniMax's API (MiniMax-M4) at maximum reasoning effort. Requests set max_tokens to 128,000. Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers were graded by GPT-6 Luna at maximum reasoning effort. Public API pricing has not been announced yet.",
+      "configuration_note": "MiniMax M4 answered the 50 tasks in three rollouts through MiniMax's API (MiniMax-M4) at maximum reasoning effort. Requests set max_tokens to 128,000. Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers were graded by GPT-6 Luna at maximum reasoning effort. Cost uses MiniMax's official API list price on 2026-12-03 ($0.80 input, $0.05 cached input, $3.10 output per 1M tokens).",
       "mode": "direct_qa",
       "detail_file": "models/minimax_m4.json",
       "summary": {

@@ -60,6 +60,7 @@ var PRICE={
   mimo_2_6_pro:[0.435,0.87,0.0036],
   minimax_m3:[0.3,1.2,0.06],
   minimax_m31_flash:[0.15,0.6,0.015],
+  minimax_m4:[0.8,3.1,0.05],
   mistral_large_2512:[0.5,1.5,0.05],
   mistral_large_4_0:[0.7,2.1,0.07],
   mistral_medium_35:[1.5,7.5,1.5],
