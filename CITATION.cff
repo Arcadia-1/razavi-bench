@@ -1,13 +1,21 @@
 cff-version: 1.2.0
-message: "If you use Razavi-Bench, please cite this repository."
-title: "Razavi-Bench: An Expert-Curated Benchmark for Analog-Design Reasoning"
+message: "If you use Razavi-Bench, please cite our paper."
+title: "Razavi-Bench: Tracking AI Progress in Analog Circuit Reasoning"
 authors:
   - family-names: Zhang
     given-names: Zhishuai
-date-released: 2026-07-02
-url: "https://github.com/Arcadia-1/razavi-bench"
+  - family-names: Toomey
+    given-names: Oscar
+  - family-names: Jang
+    given-names: Taekwang
+date-released: 2026-11-16
+url: "https://arxiv.org/abs/2611.20935"
 repository-code: "https://github.com/Arcadia-1/razavi-bench"
-abstract: "Razavi-Bench is an expert-curated benchmark for evaluating analog-design reasoning in AI models."
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2611.20935"
+    description: "arXiv preprint arXiv:2611.20935"
+abstract: "Razavi-Bench is an expert-curated benchmark for tracking AI progress in analog circuit reasoning."
 keywords:
   - analog design
   - circuit design
