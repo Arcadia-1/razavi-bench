@@ -4,19 +4,25 @@ Notable changes to Razavi-Bench, newest first, by commit date.
 
 ## 2026-12-11
 
-1. Added seven models (85 total on the leaderboard): Gemini 4 Hydrogen (96.5%, fourth overall), GPT-6.2 Astra (94.3%, ninth overall), Muse Ember 1.1 (85.2%), Hy4 Flash (81.3%, open-weights), Qwen 4 35B A3B (72.0%, open-weights), Inkling 2 Mini (68.0%, open-weights), and Step 5 (57.2%, open-weights).
+1. Added Gemini 4 Hydrogen (released 2026-11-12, `xhigh`) at 96.5% (Part 1 99.7%, Part 2 91.7%), fourth overall.
+2. Added GPT-6.2 Astra (released 2026-11-17, `max`) at 94.3% (Part 1 99.2%, Part 2 87.1%), ninth overall.
+3. Added Muse Ember 1.1 (released 2026-12-08, `max`) at 85.2% (Part 1 98.6%, Part 2 65.0%).
+4. Added four open-weights models (25 open-weights, 85 total on the leaderboard): Hy4 Flash (released 2026-11-16, `thinking`) at 81.3% (Part 1 93.9%, Part 2 62.5%), Qwen 4 35B A3B (released 2026-12-04, `xhigh`) at 72.0% (Part 1 83.9%, Part 2 54.2%), Inkling 2 Mini (released 2026-11-21, `max`) at 68.0% (Part 1 78.1%, Part 2 52.9%), and Step 5 (released 2026-11-30, `max`) at 57.2% (Part 1 56.1%, Part 2 58.8%).
 
 ## 2026-12-03
 
-1. Added MiniMax M4 at 94.3% (Part 1 99.4%, Part 2 86.7%), seventh overall, first among open-weights models, and up 21.7 points over MiniMax M3.1 Flash.
-2. Added an Open-weights frontier line to the release timeline chart and corrected GLM 5.4's release date to 2026-11-23.
+1. Added an Open-weights frontier line to the release timeline chart and corrected GLM 5.4's release date to 2026-11-23.
+2. Linked the arXiv paper (`arXiv:2611.20935`) in the website top navigation across all pages, updated citations (`docs/index.html`, `README.md`, `CITATION.cff`), and refreshed `README.md` with badges and the release timeline figure.
+3. Fixed `tools/plot_model_release_timeline.py` y-axis clipping (`18–103%`) and added automatic bounding-box collision avoidance for labels.
+4. Published MiniMax M4 (released 2026-12-03, `max`) at 94.3% (Part 1 99.4%, Part 2 86.7%), first among open-weights models and up 21.7 points over MiniMax M3.1 Flash, priced at its official API rate ($0.80 input, $0.05 cached, $3.10 output per 1M tokens).
 
 ## 2026-12-02
 
-1. Added GPT-6.2 Sol (released 2026-11-17) at 92.7% (Part 1 99.2%, Part 2 82.9%), ninth overall.
+1. Added GPT-6.2 Sol (released 2026-11-17) at 92.7% (Part 1 99.2%, Part 2 82.9%).
 2. Added Gemini 4 Neon (released 2026-11-18) at 97.5% (Part 1 99.2%, Part 2 95.0%), third overall.
-3. Added Qwen 4 Max (released 2026-11-16) at 86.7% (Part 1 97.5%, Part 2 70.4%), up 5.3 points from Qwen 3.8 Max.
-4. Added GLM 5.4 (released 2026-12-02) at 81.7% (Part 1 87.5%, Part 2 72.9%), up 13.3 points on Part 2 over GLM 5.3 Flash.
+3. Upgraded `tools/direct_qa_openrouter.py` with live per-task progress logging, `--stream`, `--live-judge` (parallel on-the-fly grading with running scores), and `--openrouter-provider` routing.
+4. Added Qwen 4 Max (released 2026-11-16) at 86.7% (Part 1 97.5%, Part 2 70.4%), up 5.3 points from Qwen 3.8 Max.
+5. Added GLM 5.4 (released 2026-11-23, listed on OpenRouter 2026-12-02) at 81.7% (Part 1 87.5%, Part 2 72.9%), up 13.3 points on Part 2 over GLM 5.3 Flash.
 
 ## 2026-11-10
 
