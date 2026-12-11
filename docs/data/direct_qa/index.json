@@ -1,6 +1,6 @@
 {
   "schema_version": "razavi-bench.direct-qa.v1",
-  "generated_at": "2026-12-02T20:03:51.968693+00:00",
+  "generated_at": "2026-12-11T13:45:58.675687+00:00",
   "benchmark": {
     "mode": "direct_qa",
     "question_count": 50,
@@ -772,6 +772,265 @@
                 "2": 1,
                 "3": 2,
                 "4": 17
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "model_key": "gemini_4_hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "provider": "google",
+      "evaluation_model_ids": [],
+      "thinking_effort": "xhigh",
+      "configuration_note": "Gemini 4 Hydrogen answered the 50 tasks in three rollouts through OpenRouter's chat completions route (google/gemini-4-hydrogen) at reasoning effort xhigh, the highest it offers. Requests set max_tokens to 943,718, the model's output limit. Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers cut off at the output limit were re-run; every attempt is counted in tokens and cost. Answers were graded by GPT-6 Luna at maximum reasoning effort. Cost uses OpenRouter's list price for Gemini 4 Hydrogen on 2026-12-11 ($1.50 input, $0.075 cached input, $7.50 output per 1M tokens).",
+      "mode": "direct_qa",
+      "detail_file": "models/gemini_4_hydrogen.json",
+      "summary": {
+        "rollout_count": 3,
+        "answer_count": 150,
+        "scores": {
+          "overall": {
+            "gpt_6_luna_max": {
+              "response_count": 150,
+              "correct_count": 139,
+              "incorrect_count": 11,
+              "partial_credit_count": 11,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.86,
+              "score_percent": 96.5,
+              "score_distribution": {
+                "1": 2,
+                "2": 6,
+                "3": 3,
+                "4": 139
+              }
+            },
+            "active": {
+              "response_count": 150,
+              "correct_count": 139,
+              "incorrect_count": 11,
+              "partial_credit_count": 11,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.86,
+              "score_percent": 96.5,
+              "score_distribution": {
+                "1": 2,
+                "2": 6,
+                "3": 3,
+                "4": 139
+              }
+            }
+          },
+          "part1": {
+            "gpt_6_luna_max": {
+              "response_count": 90,
+              "correct_count": 89,
+              "incorrect_count": 1,
+              "partial_credit_count": 1,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.988888888888889,
+              "score_percent": 99.72222222222223,
+              "score_distribution": {
+                "3": 1,
+                "4": 89
+              }
+            },
+            "active": {
+              "response_count": 90,
+              "correct_count": 89,
+              "incorrect_count": 1,
+              "partial_credit_count": 1,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.988888888888889,
+              "score_percent": 99.72222222222223,
+              "score_distribution": {
+                "3": 1,
+                "4": 89
+              }
+            }
+          },
+          "part2": {
+            "gpt_6_luna_max": {
+              "response_count": 60,
+              "correct_count": 50,
+              "incorrect_count": 10,
+              "partial_credit_count": 10,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.6666666666666665,
+              "score_percent": 91.66666666666666,
+              "score_distribution": {
+                "1": 2,
+                "2": 6,
+                "3": 2,
+                "4": 50
+              }
+            },
+            "active": {
+              "response_count": 60,
+              "correct_count": 50,
+              "incorrect_count": 10,
+              "partial_credit_count": 10,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.6666666666666665,
+              "score_percent": 91.66666666666666,
+              "score_distribution": {
+                "1": 2,
+                "2": 6,
+                "3": 2,
+                "4": 50
+              }
+            }
+          }
+        },
+        "by_rollout": {
+          "1": {
+            "response_count": 50,
+            "correct_count": 45,
+            "incorrect_count": 5,
+            "partial_credit_count": 5,
+            "zero_count": 0,
+            "mean_score_0_to_4": 3.82,
+            "score_percent": 95.5,
+            "score_distribution": {
+              "1": 1,
+              "2": 2,
+              "3": 2,
+              "4": 45
+            }
+          },
+          "2": {
+            "response_count": 50,
+            "correct_count": 46,
+            "incorrect_count": 4,
+            "partial_credit_count": 4,
+            "zero_count": 0,
+            "mean_score_0_to_4": 3.86,
+            "score_percent": 96.5,
+            "score_distribution": {
+              "2": 3,
+              "3": 1,
+              "4": 46
+            }
+          },
+          "3": {
+            "response_count": 50,
+            "correct_count": 48,
+            "incorrect_count": 2,
+            "partial_credit_count": 2,
+            "zero_count": 0,
+            "mean_score_0_to_4": 3.9,
+            "score_percent": 97.5,
+            "score_distribution": {
+              "1": 1,
+              "2": 1,
+              "4": 48
+            }
+          }
+        },
+        "tokens": {
+          "response_count": 150,
+          "usage_record_count": 150,
+          "complete_usage_count": 150,
+          "missing_usage_count": 0,
+          "missing_cached_input_count": 0,
+          "complete": true,
+          "totals": {
+            "cached_input_tokens": 0,
+            "input_tokens": 174941,
+            "output_tokens": 4764419,
+            "total_tokens": 4939360
+          },
+          "known_totals": {
+            "cached_input_tokens": 0,
+            "input_tokens": 174941,
+            "output_tokens": 4764419,
+            "total_tokens": 4939360
+          }
+        },
+        "by_rollout_part": {
+          "part1": {
+            "1": {
+              "response_count": 30,
+              "correct_count": 29,
+              "incorrect_count": 1,
+              "partial_credit_count": 1,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.966666666666667,
+              "score_percent": 99.16666666666667,
+              "score_distribution": {
+                "3": 1,
+                "4": 29
+              }
+            },
+            "2": {
+              "response_count": 30,
+              "correct_count": 30,
+              "incorrect_count": 0,
+              "partial_credit_count": 0,
+              "zero_count": 0,
+              "mean_score_0_to_4": 4.0,
+              "score_percent": 100.0,
+              "score_distribution": {
+                "4": 30
+              }
+            },
+            "3": {
+              "response_count": 30,
+              "correct_count": 30,
+              "incorrect_count": 0,
+              "partial_credit_count": 0,
+              "zero_count": 0,
+              "mean_score_0_to_4": 4.0,
+              "score_percent": 100.0,
+              "score_distribution": {
+                "4": 30
+              }
+            }
+          },
+          "part2": {
+            "1": {
+              "response_count": 20,
+              "correct_count": 16,
+              "incorrect_count": 4,
+              "partial_credit_count": 4,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.6,
+              "score_percent": 90.0,
+              "score_distribution": {
+                "1": 1,
+                "2": 2,
+                "3": 1,
+                "4": 16
+              }
+            },
+            "2": {
+              "response_count": 20,
+              "correct_count": 16,
+              "incorrect_count": 4,
+              "partial_credit_count": 4,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.65,
+              "score_percent": 91.25,
+              "score_distribution": {
+                "2": 3,
+                "3": 1,
+                "4": 16
+              }
+            },
+            "3": {
+              "response_count": 20,
+              "correct_count": 18,
+              "incorrect_count": 2,
+              "partial_credit_count": 2,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.75,
+              "score_percent": 93.75,
+              "score_distribution": {
+                "1": 1,
+                "2": 1,
+                "4": 18
               }
             }
           }
@@ -1813,6 +2072,261 @@
                 "2": 2,
                 "3": 1,
                 "4": 15
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "model_key": "gpt_6_2_astra",
+      "display_name": "GPT-6.2 Astra",
+      "provider": "openai",
+      "evaluation_model_ids": [],
+      "thinking_effort": "max",
+      "configuration_note": "GPT-6.2 Astra answered the 50 tasks in three rollouts through OpenRouter's chat completions route (openai/gpt-6.2-astra) at maximum reasoning effort. Requests set max_tokens to 128,000, the model's output limit. Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers cut off at the output limit were re-run; every attempt is counted in tokens and cost. Answers were graded by GPT-6 Luna at maximum reasoning effort. Cost uses OpenRouter's list price for GPT-6.2 Astra on 2026-12-11 ($8.00 input, $0.40 cached input, $40.00 output per 1M tokens).",
+      "mode": "direct_qa",
+      "detail_file": "models/gpt_6_2_astra.json",
+      "summary": {
+        "rollout_count": 3,
+        "answer_count": 150,
+        "scores": {
+          "overall": {
+            "gpt_6_luna_max": {
+              "response_count": 150,
+              "correct_count": 126,
+              "incorrect_count": 24,
+              "partial_credit_count": 24,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.7733333333333334,
+              "score_percent": 94.33333333333334,
+              "score_distribution": {
+                "2": 10,
+                "3": 14,
+                "4": 126
+              }
+            },
+            "active": {
+              "response_count": 150,
+              "correct_count": 126,
+              "incorrect_count": 24,
+              "partial_credit_count": 24,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.7733333333333334,
+              "score_percent": 94.33333333333334,
+              "score_distribution": {
+                "2": 10,
+                "3": 14,
+                "4": 126
+              }
+            }
+          },
+          "part1": {
+            "gpt_6_luna_max": {
+              "response_count": 90,
+              "correct_count": 87,
+              "incorrect_count": 3,
+              "partial_credit_count": 3,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.966666666666667,
+              "score_percent": 99.16666666666667,
+              "score_distribution": {
+                "3": 3,
+                "4": 87
+              }
+            },
+            "active": {
+              "response_count": 90,
+              "correct_count": 87,
+              "incorrect_count": 3,
+              "partial_credit_count": 3,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.966666666666667,
+              "score_percent": 99.16666666666667,
+              "score_distribution": {
+                "3": 3,
+                "4": 87
+              }
+            }
+          },
+          "part2": {
+            "gpt_6_luna_max": {
+              "response_count": 60,
+              "correct_count": 39,
+              "incorrect_count": 21,
+              "partial_credit_count": 21,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.4833333333333334,
+              "score_percent": 87.08333333333333,
+              "score_distribution": {
+                "2": 10,
+                "3": 11,
+                "4": 39
+              }
+            },
+            "active": {
+              "response_count": 60,
+              "correct_count": 39,
+              "incorrect_count": 21,
+              "partial_credit_count": 21,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.4833333333333334,
+              "score_percent": 87.08333333333333,
+              "score_distribution": {
+                "2": 10,
+                "3": 11,
+                "4": 39
+              }
+            }
+          }
+        },
+        "by_rollout": {
+          "1": {
+            "response_count": 50,
+            "correct_count": 42,
+            "incorrect_count": 8,
+            "partial_credit_count": 8,
+            "zero_count": 0,
+            "mean_score_0_to_4": 3.78,
+            "score_percent": 94.5,
+            "score_distribution": {
+              "2": 3,
+              "3": 5,
+              "4": 42
+            }
+          },
+          "2": {
+            "response_count": 50,
+            "correct_count": 42,
+            "incorrect_count": 8,
+            "partial_credit_count": 8,
+            "zero_count": 0,
+            "mean_score_0_to_4": 3.76,
+            "score_percent": 94.0,
+            "score_distribution": {
+              "2": 4,
+              "3": 4,
+              "4": 42
+            }
+          },
+          "3": {
+            "response_count": 50,
+            "correct_count": 42,
+            "incorrect_count": 8,
+            "partial_credit_count": 8,
+            "zero_count": 0,
+            "mean_score_0_to_4": 3.78,
+            "score_percent": 94.5,
+            "score_distribution": {
+              "2": 3,
+              "3": 5,
+              "4": 42
+            }
+          }
+        },
+        "tokens": {
+          "response_count": 150,
+          "usage_record_count": 150,
+          "complete_usage_count": 150,
+          "missing_usage_count": 0,
+          "missing_cached_input_count": 0,
+          "complete": true,
+          "totals": {
+            "cached_input_tokens": 177440,
+            "input_tokens": 272871,
+            "output_tokens": 789014,
+            "total_tokens": 1061885
+          },
+          "known_totals": {
+            "cached_input_tokens": 177440,
+            "input_tokens": 272871,
+            "output_tokens": 789014,
+            "total_tokens": 1061885
+          }
+        },
+        "by_rollout_part": {
+          "part1": {
+            "1": {
+              "response_count": 30,
+              "correct_count": 29,
+              "incorrect_count": 1,
+              "partial_credit_count": 1,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.966666666666667,
+              "score_percent": 99.16666666666667,
+              "score_distribution": {
+                "3": 1,
+                "4": 29
+              }
+            },
+            "2": {
+              "response_count": 30,
+              "correct_count": 29,
+              "incorrect_count": 1,
+              "partial_credit_count": 1,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.966666666666667,
+              "score_percent": 99.16666666666667,
+              "score_distribution": {
+                "3": 1,
+                "4": 29
+              }
+            },
+            "3": {
+              "response_count": 30,
+              "correct_count": 29,
+              "incorrect_count": 1,
+              "partial_credit_count": 1,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.966666666666667,
+              "score_percent": 99.16666666666667,
+              "score_distribution": {
+                "3": 1,
+                "4": 29
+              }
+            }
+          },
+          "part2": {
+            "1": {
+              "response_count": 20,
+              "correct_count": 13,
+              "incorrect_count": 7,
+              "partial_credit_count": 7,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.5,
+              "score_percent": 87.5,
+              "score_distribution": {
+                "2": 3,
+                "3": 4,
+                "4": 13
+              }
+            },
+            "2": {
+              "response_count": 20,
+              "correct_count": 13,
+              "incorrect_count": 7,
+              "partial_credit_count": 7,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.45,
+              "score_percent": 86.25,
+              "score_distribution": {
+                "2": 4,
+                "3": 3,
+                "4": 13
+              }
+            },
+            "3": {
+              "response_count": 20,
+              "correct_count": 13,
+              "incorrect_count": 7,
+              "partial_credit_count": 7,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.5,
+              "score_percent": 87.5,
+              "score_distribution": {
+                "2": 3,
+                "3": 4,
+                "4": 13
               }
             }
           }
@@ -5892,6 +6406,279 @@
       "detail_file": "models/gemini_35_flash.json"
     },
     {
+      "model_key": "muse_ember_11",
+      "display_name": "Muse Ember 1.1",
+      "provider": "meta",
+      "evaluation_model_ids": [],
+      "thinking_effort": "max",
+      "configuration_note": "Muse Ember 1.1 answered the 50 tasks in three rollouts through OpenRouter's chat completions route (meta/muse-ember-1.1:free) at maximum reasoning effort. Requests set max_tokens to 524,288, the model's output limit. Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers cut off at the output limit were re-run; every attempt is counted in tokens and cost. Answers were graded by GPT-6 Luna at maximum reasoning effort. OpenRouter lists Muse Ember 1.1 at $0.00 per 1M tokens on 2026-12-11.",
+      "mode": "direct_qa",
+      "detail_file": "models/muse_ember_11.json",
+      "summary": {
+        "rollout_count": 3,
+        "answer_count": 150,
+        "scores": {
+          "overall": {
+            "gpt_6_luna_max": {
+              "response_count": 150,
+              "correct_count": 112,
+              "incorrect_count": 38,
+              "partial_credit_count": 36,
+              "zero_count": 2,
+              "mean_score_0_to_4": 3.4066666666666667,
+              "score_percent": 85.16666666666667,
+              "score_distribution": {
+                "0": 2,
+                "1": 14,
+                "2": 17,
+                "3": 5,
+                "4": 112
+              }
+            },
+            "active": {
+              "response_count": 150,
+              "correct_count": 112,
+              "incorrect_count": 38,
+              "partial_credit_count": 36,
+              "zero_count": 2,
+              "mean_score_0_to_4": 3.4066666666666667,
+              "score_percent": 85.16666666666667,
+              "score_distribution": {
+                "0": 2,
+                "1": 14,
+                "2": 17,
+                "3": 5,
+                "4": 112
+              }
+            }
+          },
+          "part1": {
+            "gpt_6_luna_max": {
+              "response_count": 90,
+              "correct_count": 88,
+              "incorrect_count": 2,
+              "partial_credit_count": 1,
+              "zero_count": 1,
+              "mean_score_0_to_4": 3.9444444444444446,
+              "score_percent": 98.61111111111111,
+              "score_distribution": {
+                "0": 1,
+                "3": 1,
+                "4": 88
+              }
+            },
+            "active": {
+              "response_count": 90,
+              "correct_count": 88,
+              "incorrect_count": 2,
+              "partial_credit_count": 1,
+              "zero_count": 1,
+              "mean_score_0_to_4": 3.9444444444444446,
+              "score_percent": 98.61111111111111,
+              "score_distribution": {
+                "0": 1,
+                "3": 1,
+                "4": 88
+              }
+            }
+          },
+          "part2": {
+            "gpt_6_luna_max": {
+              "response_count": 60,
+              "correct_count": 24,
+              "incorrect_count": 36,
+              "partial_credit_count": 35,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.6,
+              "score_percent": 65.0,
+              "score_distribution": {
+                "0": 1,
+                "1": 14,
+                "2": 17,
+                "3": 4,
+                "4": 24
+              }
+            },
+            "active": {
+              "response_count": 60,
+              "correct_count": 24,
+              "incorrect_count": 36,
+              "partial_credit_count": 35,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.6,
+              "score_percent": 65.0,
+              "score_distribution": {
+                "0": 1,
+                "1": 14,
+                "2": 17,
+                "3": 4,
+                "4": 24
+              }
+            }
+          }
+        },
+        "by_rollout": {
+          "1": {
+            "response_count": 50,
+            "correct_count": 37,
+            "incorrect_count": 13,
+            "partial_credit_count": 13,
+            "zero_count": 0,
+            "mean_score_0_to_4": 3.4,
+            "score_percent": 85.0,
+            "score_distribution": {
+              "1": 6,
+              "2": 5,
+              "3": 2,
+              "4": 37
+            }
+          },
+          "2": {
+            "response_count": 50,
+            "correct_count": 36,
+            "incorrect_count": 14,
+            "partial_credit_count": 13,
+            "zero_count": 1,
+            "mean_score_0_to_4": 3.34,
+            "score_percent": 83.5,
+            "score_distribution": {
+              "0": 1,
+              "1": 5,
+              "2": 6,
+              "3": 2,
+              "4": 36
+            }
+          },
+          "3": {
+            "response_count": 50,
+            "correct_count": 39,
+            "incorrect_count": 11,
+            "partial_credit_count": 10,
+            "zero_count": 1,
+            "mean_score_0_to_4": 3.48,
+            "score_percent": 87.0,
+            "score_distribution": {
+              "0": 1,
+              "1": 3,
+              "2": 6,
+              "3": 1,
+              "4": 39
+            }
+          }
+        },
+        "tokens": {
+          "response_count": 150,
+          "usage_record_count": 150,
+          "complete_usage_count": 150,
+          "missing_usage_count": 0,
+          "missing_cached_input_count": 0,
+          "complete": true,
+          "totals": {
+            "cached_input_tokens": 86412,
+            "input_tokens": 280212,
+            "output_tokens": 2079266,
+            "total_tokens": 2359478
+          },
+          "known_totals": {
+            "cached_input_tokens": 86412,
+            "input_tokens": 280212,
+            "output_tokens": 2079266,
+            "total_tokens": 2359478
+          }
+        },
+        "by_rollout_part": {
+          "part1": {
+            "1": {
+              "response_count": 30,
+              "correct_count": 29,
+              "incorrect_count": 1,
+              "partial_credit_count": 1,
+              "zero_count": 0,
+              "mean_score_0_to_4": 3.966666666666667,
+              "score_percent": 99.16666666666667,
+              "score_distribution": {
+                "3": 1,
+                "4": 29
+              }
+            },
+            "2": {
+              "response_count": 30,
+              "correct_count": 29,
+              "incorrect_count": 1,
+              "partial_credit_count": 0,
+              "zero_count": 1,
+              "mean_score_0_to_4": 3.8666666666666667,
+              "score_percent": 96.66666666666667,
+              "score_distribution": {
+                "0": 1,
+                "4": 29
+              }
+            },
+            "3": {
+              "response_count": 30,
+              "correct_count": 30,
+              "incorrect_count": 0,
+              "partial_credit_count": 0,
+              "zero_count": 0,
+              "mean_score_0_to_4": 4.0,
+              "score_percent": 100.0,
+              "score_distribution": {
+                "4": 30
+              }
+            }
+          },
+          "part2": {
+            "1": {
+              "response_count": 20,
+              "correct_count": 8,
+              "incorrect_count": 12,
+              "partial_credit_count": 12,
+              "zero_count": 0,
+              "mean_score_0_to_4": 2.55,
+              "score_percent": 63.74999999999999,
+              "score_distribution": {
+                "1": 6,
+                "2": 5,
+                "3": 1,
+                "4": 8
+              }
+            },
+            "2": {
+              "response_count": 20,
+              "correct_count": 7,
+              "incorrect_count": 13,
+              "partial_credit_count": 13,
+              "zero_count": 0,
+              "mean_score_0_to_4": 2.55,
+              "score_percent": 63.74999999999999,
+              "score_distribution": {
+                "1": 5,
+                "2": 6,
+                "3": 2,
+                "4": 7
+              }
+            },
+            "3": {
+              "response_count": 20,
+              "correct_count": 9,
+              "incorrect_count": 11,
+              "partial_credit_count": 10,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.7,
+              "score_percent": 67.5,
+              "score_distribution": {
+                "0": 1,
+                "1": 3,
+                "2": 6,
+                "3": 1,
+                "4": 9
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "model_key": "kimi_31_pro",
       "display_name": "Kimi 3.1 Pro",
       "provider": "moonshot",
@@ -8140,6 +8927,290 @@
         }
       },
       "detail_file": "models/qwen_38_max.json"
+    },
+    {
+      "model_key": "hy4_flash",
+      "display_name": "Hy4 Flash",
+      "provider": "tencent",
+      "evaluation_model_ids": [],
+      "thinking_effort": "thinking",
+      "configuration_note": "Hy4 Flash answered the 50 tasks in three rollouts through OpenRouter's chat completions route (tencent/hy4-flash) with thinking enabled at its default setting (no effort tiers exposed). Requests set max_tokens to 65,536, the model's output limit. Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers cut off at the output limit were re-run; every attempt is counted in tokens and cost. Answers were graded by GPT-6 Luna at maximum reasoning effort. Cost uses OpenRouter's list price for Hy4 Flash on 2026-12-11 ($0.07 input, $0.003 cached input, $0.281 output per 1M tokens).",
+      "mode": "direct_qa",
+      "detail_file": "models/hy4_flash.json",
+      "summary": {
+        "rollout_count": 3,
+        "answer_count": 150,
+        "scores": {
+          "overall": {
+            "gpt_6_luna_max": {
+              "response_count": 150,
+              "correct_count": 103,
+              "incorrect_count": 47,
+              "partial_credit_count": 42,
+              "zero_count": 5,
+              "mean_score_0_to_4": 3.2533333333333334,
+              "score_percent": 81.33333333333333,
+              "score_distribution": {
+                "0": 5,
+                "1": 20,
+                "2": 10,
+                "3": 12,
+                "4": 103
+              }
+            },
+            "active": {
+              "response_count": 150,
+              "correct_count": 103,
+              "incorrect_count": 47,
+              "partial_credit_count": 42,
+              "zero_count": 5,
+              "mean_score_0_to_4": 3.2533333333333334,
+              "score_percent": 81.33333333333333,
+              "score_distribution": {
+                "0": 5,
+                "1": 20,
+                "2": 10,
+                "3": 12,
+                "4": 103
+              }
+            }
+          },
+          "part1": {
+            "gpt_6_luna_max": {
+              "response_count": 90,
+              "correct_count": 82,
+              "incorrect_count": 8,
+              "partial_credit_count": 5,
+              "zero_count": 3,
+              "mean_score_0_to_4": 3.7555555555555555,
+              "score_percent": 93.88888888888889,
+              "score_distribution": {
+                "0": 3,
+                "1": 2,
+                "2": 1,
+                "3": 2,
+                "4": 82
+              }
+            },
+            "active": {
+              "response_count": 90,
+              "correct_count": 82,
+              "incorrect_count": 8,
+              "partial_credit_count": 5,
+              "zero_count": 3,
+              "mean_score_0_to_4": 3.7555555555555555,
+              "score_percent": 93.88888888888889,
+              "score_distribution": {
+                "0": 3,
+                "1": 2,
+                "2": 1,
+                "3": 2,
+                "4": 82
+              }
+            }
+          },
+          "part2": {
+            "gpt_6_luna_max": {
+              "response_count": 60,
+              "correct_count": 21,
+              "incorrect_count": 39,
+              "partial_credit_count": 37,
+              "zero_count": 2,
+              "mean_score_0_to_4": 2.5,
+              "score_percent": 62.5,
+              "score_distribution": {
+                "0": 2,
+                "1": 18,
+                "2": 9,
+                "3": 10,
+                "4": 21
+              }
+            },
+            "active": {
+              "response_count": 60,
+              "correct_count": 21,
+              "incorrect_count": 39,
+              "partial_credit_count": 37,
+              "zero_count": 2,
+              "mean_score_0_to_4": 2.5,
+              "score_percent": 62.5,
+              "score_distribution": {
+                "0": 2,
+                "1": 18,
+                "2": 9,
+                "3": 10,
+                "4": 21
+              }
+            }
+          }
+        },
+        "by_rollout": {
+          "1": {
+            "response_count": 50,
+            "correct_count": 33,
+            "incorrect_count": 17,
+            "partial_credit_count": 16,
+            "zero_count": 1,
+            "mean_score_0_to_4": 3.18,
+            "score_percent": 79.5,
+            "score_distribution": {
+              "0": 1,
+              "1": 9,
+              "2": 3,
+              "3": 4,
+              "4": 33
+            }
+          },
+          "2": {
+            "response_count": 50,
+            "correct_count": 35,
+            "incorrect_count": 15,
+            "partial_credit_count": 13,
+            "zero_count": 2,
+            "mean_score_0_to_4": 3.3,
+            "score_percent": 82.5,
+            "score_distribution": {
+              "0": 2,
+              "1": 5,
+              "2": 4,
+              "3": 4,
+              "4": 35
+            }
+          },
+          "3": {
+            "response_count": 50,
+            "correct_count": 35,
+            "incorrect_count": 15,
+            "partial_credit_count": 13,
+            "zero_count": 2,
+            "mean_score_0_to_4": 3.28,
+            "score_percent": 82.0,
+            "score_distribution": {
+              "0": 2,
+              "1": 6,
+              "2": 3,
+              "3": 4,
+              "4": 35
+            }
+          }
+        },
+        "tokens": {
+          "response_count": 150,
+          "usage_record_count": 150,
+          "complete_usage_count": 150,
+          "missing_usage_count": 0,
+          "missing_cached_input_count": 0,
+          "complete": true,
+          "totals": {
+            "cached_input_tokens": 117018,
+            "input_tokens": 230031,
+            "output_tokens": 1738247,
+            "total_tokens": 1968278
+          },
+          "known_totals": {
+            "cached_input_tokens": 117018,
+            "input_tokens": 230031,
+            "output_tokens": 1738247,
+            "total_tokens": 1968278
+          }
+        },
+        "by_rollout_part": {
+          "part1": {
+            "1": {
+              "response_count": 30,
+              "correct_count": 27,
+              "incorrect_count": 3,
+              "partial_credit_count": 2,
+              "zero_count": 1,
+              "mean_score_0_to_4": 3.6666666666666665,
+              "score_percent": 91.66666666666666,
+              "score_distribution": {
+                "0": 1,
+                "1": 2,
+                "4": 27
+              }
+            },
+            "2": {
+              "response_count": 30,
+              "correct_count": 27,
+              "incorrect_count": 3,
+              "partial_credit_count": 2,
+              "zero_count": 1,
+              "mean_score_0_to_4": 3.7666666666666666,
+              "score_percent": 94.16666666666667,
+              "score_distribution": {
+                "0": 1,
+                "2": 1,
+                "3": 1,
+                "4": 27
+              }
+            },
+            "3": {
+              "response_count": 30,
+              "correct_count": 28,
+              "incorrect_count": 2,
+              "partial_credit_count": 1,
+              "zero_count": 1,
+              "mean_score_0_to_4": 3.8333333333333335,
+              "score_percent": 95.83333333333334,
+              "score_distribution": {
+                "0": 1,
+                "3": 1,
+                "4": 28
+              }
+            }
+          },
+          "part2": {
+            "1": {
+              "response_count": 20,
+              "correct_count": 6,
+              "incorrect_count": 14,
+              "partial_credit_count": 14,
+              "zero_count": 0,
+              "mean_score_0_to_4": 2.45,
+              "score_percent": 61.25000000000001,
+              "score_distribution": {
+                "1": 7,
+                "2": 3,
+                "3": 4,
+                "4": 6
+              }
+            },
+            "2": {
+              "response_count": 20,
+              "correct_count": 8,
+              "incorrect_count": 12,
+              "partial_credit_count": 11,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.6,
+              "score_percent": 65.0,
+              "score_distribution": {
+                "0": 1,
+                "1": 5,
+                "2": 3,
+                "3": 3,
+                "4": 8
+              }
+            },
+            "3": {
+              "response_count": 20,
+              "correct_count": 7,
+              "incorrect_count": 13,
+              "partial_credit_count": 12,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.45,
+              "score_percent": 61.25000000000001,
+              "score_distribution": {
+                "0": 1,
+                "1": 6,
+                "2": 3,
+                "3": 3,
+                "4": 7
+              }
+            }
+          }
+        }
+      }
     },
     {
       "model_key": "muse_spark_13",
@@ -11826,6 +12897,293 @@
       }
     },
     {
+      "model_key": "qwen_4_35b_a3b",
+      "display_name": "Qwen 4 35B A3B",
+      "provider": "qwen",
+      "evaluation_model_ids": [],
+      "thinking_effort": "xhigh",
+      "configuration_note": "Qwen 4 35B A3B answered the 50 tasks in three rollouts through OpenRouter's chat completions route (qwen/qwen4-35b-a3b) at reasoning effort xhigh, the highest it offers. Requests set max_tokens to 65,536, the model's output limit. Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers cut off at the output limit were re-run; every attempt is counted in tokens and cost. Answers were graded by GPT-6 Luna at maximum reasoning effort. Cost uses OpenRouter's list price for Qwen 4 35B A3B on 2026-12-11 ($0.06 input, $0.003 cached input, $0.36 output per 1M tokens).",
+      "mode": "direct_qa",
+      "detail_file": "models/qwen_4_35b_a3b.json",
+      "summary": {
+        "rollout_count": 3,
+        "answer_count": 150,
+        "scores": {
+          "overall": {
+            "gpt_6_luna_max": {
+              "response_count": 150,
+              "correct_count": 86,
+              "incorrect_count": 64,
+              "partial_credit_count": 52,
+              "zero_count": 12,
+              "mean_score_0_to_4": 2.88,
+              "score_percent": 72.0,
+              "score_distribution": {
+                "0": 12,
+                "1": 26,
+                "2": 16,
+                "3": 10,
+                "4": 86
+              }
+            },
+            "active": {
+              "response_count": 150,
+              "correct_count": 86,
+              "incorrect_count": 64,
+              "partial_credit_count": 52,
+              "zero_count": 12,
+              "mean_score_0_to_4": 2.88,
+              "score_percent": 72.0,
+              "score_distribution": {
+                "0": 12,
+                "1": 26,
+                "2": 16,
+                "3": 10,
+                "4": 86
+              }
+            }
+          },
+          "part1": {
+            "gpt_6_luna_max": {
+              "response_count": 90,
+              "correct_count": 71,
+              "incorrect_count": 19,
+              "partial_credit_count": 10,
+              "zero_count": 9,
+              "mean_score_0_to_4": 3.3555555555555556,
+              "score_percent": 83.88888888888889,
+              "score_distribution": {
+                "0": 9,
+                "1": 4,
+                "2": 4,
+                "3": 2,
+                "4": 71
+              }
+            },
+            "active": {
+              "response_count": 90,
+              "correct_count": 71,
+              "incorrect_count": 19,
+              "partial_credit_count": 10,
+              "zero_count": 9,
+              "mean_score_0_to_4": 3.3555555555555556,
+              "score_percent": 83.88888888888889,
+              "score_distribution": {
+                "0": 9,
+                "1": 4,
+                "2": 4,
+                "3": 2,
+                "4": 71
+              }
+            }
+          },
+          "part2": {
+            "gpt_6_luna_max": {
+              "response_count": 60,
+              "correct_count": 15,
+              "incorrect_count": 45,
+              "partial_credit_count": 42,
+              "zero_count": 3,
+              "mean_score_0_to_4": 2.1666666666666665,
+              "score_percent": 54.166666666666664,
+              "score_distribution": {
+                "0": 3,
+                "1": 22,
+                "2": 12,
+                "3": 8,
+                "4": 15
+              }
+            },
+            "active": {
+              "response_count": 60,
+              "correct_count": 15,
+              "incorrect_count": 45,
+              "partial_credit_count": 42,
+              "zero_count": 3,
+              "mean_score_0_to_4": 2.1666666666666665,
+              "score_percent": 54.166666666666664,
+              "score_distribution": {
+                "0": 3,
+                "1": 22,
+                "2": 12,
+                "3": 8,
+                "4": 15
+              }
+            }
+          }
+        },
+        "by_rollout": {
+          "1": {
+            "response_count": 50,
+            "correct_count": 30,
+            "incorrect_count": 20,
+            "partial_credit_count": 16,
+            "zero_count": 4,
+            "mean_score_0_to_4": 2.96,
+            "score_percent": 74.0,
+            "score_distribution": {
+              "0": 4,
+              "1": 8,
+              "2": 4,
+              "3": 4,
+              "4": 30
+            }
+          },
+          "2": {
+            "response_count": 50,
+            "correct_count": 27,
+            "incorrect_count": 23,
+            "partial_credit_count": 19,
+            "zero_count": 4,
+            "mean_score_0_to_4": 2.8,
+            "score_percent": 70.0,
+            "score_distribution": {
+              "0": 4,
+              "1": 9,
+              "2": 7,
+              "3": 3,
+              "4": 27
+            }
+          },
+          "3": {
+            "response_count": 50,
+            "correct_count": 29,
+            "incorrect_count": 21,
+            "partial_credit_count": 17,
+            "zero_count": 4,
+            "mean_score_0_to_4": 2.88,
+            "score_percent": 72.0,
+            "score_distribution": {
+              "0": 4,
+              "1": 9,
+              "2": 5,
+              "3": 3,
+              "4": 29
+            }
+          }
+        },
+        "tokens": {
+          "response_count": 150,
+          "usage_record_count": 150,
+          "complete_usage_count": 150,
+          "missing_usage_count": 0,
+          "missing_cached_input_count": 0,
+          "complete": true,
+          "totals": {
+            "cached_input_tokens": 2176,
+            "input_tokens": 226032,
+            "output_tokens": 2235630,
+            "total_tokens": 2461662
+          },
+          "known_totals": {
+            "cached_input_tokens": 2176,
+            "input_tokens": 226032,
+            "output_tokens": 2235630,
+            "total_tokens": 2461662
+          }
+        },
+        "by_rollout_part": {
+          "part1": {
+            "1": {
+              "response_count": 30,
+              "correct_count": 24,
+              "incorrect_count": 6,
+              "partial_credit_count": 3,
+              "zero_count": 3,
+              "mean_score_0_to_4": 3.3666666666666667,
+              "score_percent": 84.16666666666667,
+              "score_distribution": {
+                "0": 3,
+                "1": 1,
+                "2": 2,
+                "4": 24
+              }
+            },
+            "2": {
+              "response_count": 30,
+              "correct_count": 23,
+              "incorrect_count": 7,
+              "partial_credit_count": 4,
+              "zero_count": 3,
+              "mean_score_0_to_4": 3.2666666666666666,
+              "score_percent": 81.66666666666667,
+              "score_distribution": {
+                "0": 3,
+                "1": 2,
+                "2": 2,
+                "4": 23
+              }
+            },
+            "3": {
+              "response_count": 30,
+              "correct_count": 24,
+              "incorrect_count": 6,
+              "partial_credit_count": 3,
+              "zero_count": 3,
+              "mean_score_0_to_4": 3.433333333333333,
+              "score_percent": 85.83333333333333,
+              "score_distribution": {
+                "0": 3,
+                "1": 1,
+                "3": 2,
+                "4": 24
+              }
+            }
+          },
+          "part2": {
+            "1": {
+              "response_count": 20,
+              "correct_count": 6,
+              "incorrect_count": 14,
+              "partial_credit_count": 13,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.35,
+              "score_percent": 58.75,
+              "score_distribution": {
+                "0": 1,
+                "1": 7,
+                "2": 2,
+                "3": 4,
+                "4": 6
+              }
+            },
+            "2": {
+              "response_count": 20,
+              "correct_count": 4,
+              "incorrect_count": 16,
+              "partial_credit_count": 15,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.1,
+              "score_percent": 52.5,
+              "score_distribution": {
+                "0": 1,
+                "1": 7,
+                "2": 5,
+                "3": 3,
+                "4": 4
+              }
+            },
+            "3": {
+              "response_count": 20,
+              "correct_count": 5,
+              "incorrect_count": 15,
+              "partial_credit_count": 14,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.05,
+              "score_percent": 51.24999999999999,
+              "score_distribution": {
+                "0": 1,
+                "1": 8,
+                "2": 5,
+                "3": 1,
+                "4": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "model_key": "qwen_37_plus",
       "display_name": "Qwen 3.7 Plus",
       "provider": "qwen",
@@ -13257,6 +14615,294 @@
         }
       },
       "detail_file": "models/minimax_m3.json"
+    },
+    {
+      "model_key": "inkling_2_mini",
+      "display_name": "Inkling 2 Mini",
+      "provider": "thinkingmachines",
+      "evaluation_model_ids": [],
+      "thinking_effort": "max",
+      "configuration_note": "Inkling 2 Mini answered the 50 tasks in three rollouts through OpenRouter's chat completions route (thinkingmachines/inkling-2-mini) at maximum reasoning effort. Requests set max_tokens to 65,536 (131,072 on deepinfra/fp4 for one retried slot). Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers cut off at the output limit were re-run; every attempt is counted in tokens and cost. Answers were graded by GPT-6 Luna at maximum reasoning effort. Cost uses OpenRouter's list price for Inkling 2 Mini on 2026-12-11 ($0.06 input, $0.012 cached input, $0.24 output per 1M tokens).",
+      "mode": "direct_qa",
+      "detail_file": "models/inkling_2_mini.json",
+      "summary": {
+        "rollout_count": 3,
+        "answer_count": 150,
+        "scores": {
+          "overall": {
+            "gpt_6_luna_max": {
+              "response_count": 150,
+              "correct_count": 77,
+              "incorrect_count": 73,
+              "partial_credit_count": 58,
+              "zero_count": 15,
+              "mean_score_0_to_4": 2.72,
+              "score_percent": 68.0,
+              "score_distribution": {
+                "0": 15,
+                "1": 27,
+                "2": 20,
+                "3": 11,
+                "4": 77
+              }
+            },
+            "active": {
+              "response_count": 150,
+              "correct_count": 77,
+              "incorrect_count": 73,
+              "partial_credit_count": 58,
+              "zero_count": 15,
+              "mean_score_0_to_4": 2.72,
+              "score_percent": 68.0,
+              "score_distribution": {
+                "0": 15,
+                "1": 27,
+                "2": 20,
+                "3": 11,
+                "4": 77
+              }
+            }
+          },
+          "part1": {
+            "gpt_6_luna_max": {
+              "response_count": 90,
+              "correct_count": 62,
+              "incorrect_count": 28,
+              "partial_credit_count": 17,
+              "zero_count": 11,
+              "mean_score_0_to_4": 3.1222222222222222,
+              "score_percent": 78.05555555555556,
+              "score_distribution": {
+                "0": 11,
+                "1": 7,
+                "2": 4,
+                "3": 6,
+                "4": 62
+              }
+            },
+            "active": {
+              "response_count": 90,
+              "correct_count": 62,
+              "incorrect_count": 28,
+              "partial_credit_count": 17,
+              "zero_count": 11,
+              "mean_score_0_to_4": 3.1222222222222222,
+              "score_percent": 78.05555555555556,
+              "score_distribution": {
+                "0": 11,
+                "1": 7,
+                "2": 4,
+                "3": 6,
+                "4": 62
+              }
+            }
+          },
+          "part2": {
+            "gpt_6_luna_max": {
+              "response_count": 60,
+              "correct_count": 15,
+              "incorrect_count": 45,
+              "partial_credit_count": 41,
+              "zero_count": 4,
+              "mean_score_0_to_4": 2.1166666666666667,
+              "score_percent": 52.916666666666664,
+              "score_distribution": {
+                "0": 4,
+                "1": 20,
+                "2": 16,
+                "3": 5,
+                "4": 15
+              }
+            },
+            "active": {
+              "response_count": 60,
+              "correct_count": 15,
+              "incorrect_count": 45,
+              "partial_credit_count": 41,
+              "zero_count": 4,
+              "mean_score_0_to_4": 2.1166666666666667,
+              "score_percent": 52.916666666666664,
+              "score_distribution": {
+                "0": 4,
+                "1": 20,
+                "2": 16,
+                "3": 5,
+                "4": 15
+              }
+            }
+          }
+        },
+        "by_rollout": {
+          "1": {
+            "response_count": 50,
+            "correct_count": 24,
+            "incorrect_count": 26,
+            "partial_credit_count": 20,
+            "zero_count": 6,
+            "mean_score_0_to_4": 2.6,
+            "score_percent": 65.0,
+            "score_distribution": {
+              "0": 6,
+              "1": 9,
+              "2": 8,
+              "3": 3,
+              "4": 24
+            }
+          },
+          "2": {
+            "response_count": 50,
+            "correct_count": 28,
+            "incorrect_count": 22,
+            "partial_credit_count": 18,
+            "zero_count": 4,
+            "mean_score_0_to_4": 2.84,
+            "score_percent": 71.0,
+            "score_distribution": {
+              "0": 4,
+              "1": 8,
+              "2": 8,
+              "3": 2,
+              "4": 28
+            }
+          },
+          "3": {
+            "response_count": 50,
+            "correct_count": 25,
+            "incorrect_count": 25,
+            "partial_credit_count": 20,
+            "zero_count": 5,
+            "mean_score_0_to_4": 2.72,
+            "score_percent": 68.0,
+            "score_distribution": {
+              "0": 5,
+              "1": 10,
+              "2": 4,
+              "3": 6,
+              "4": 25
+            }
+          }
+        },
+        "tokens": {
+          "response_count": 150,
+          "usage_record_count": 150,
+          "complete_usage_count": 150,
+          "missing_usage_count": 0,
+          "missing_cached_input_count": 0,
+          "complete": true,
+          "totals": {
+            "cached_input_tokens": 3584,
+            "input_tokens": 156228,
+            "output_tokens": 4377296,
+            "total_tokens": 4533524
+          },
+          "known_totals": {
+            "cached_input_tokens": 3584,
+            "input_tokens": 156228,
+            "output_tokens": 4377296,
+            "total_tokens": 4533524
+          }
+        },
+        "by_rollout_part": {
+          "part1": {
+            "1": {
+              "response_count": 30,
+              "correct_count": 20,
+              "incorrect_count": 10,
+              "partial_credit_count": 6,
+              "zero_count": 4,
+              "mean_score_0_to_4": 3.1,
+              "score_percent": 77.5,
+              "score_distribution": {
+                "0": 4,
+                "1": 2,
+                "2": 1,
+                "3": 3,
+                "4": 20
+              }
+            },
+            "2": {
+              "response_count": 30,
+              "correct_count": 21,
+              "incorrect_count": 9,
+              "partial_credit_count": 5,
+              "zero_count": 4,
+              "mean_score_0_to_4": 3.1,
+              "score_percent": 77.5,
+              "score_distribution": {
+                "0": 4,
+                "1": 2,
+                "2": 2,
+                "3": 1,
+                "4": 21
+              }
+            },
+            "3": {
+              "response_count": 30,
+              "correct_count": 21,
+              "incorrect_count": 9,
+              "partial_credit_count": 6,
+              "zero_count": 3,
+              "mean_score_0_to_4": 3.1666666666666665,
+              "score_percent": 79.16666666666666,
+              "score_distribution": {
+                "0": 3,
+                "1": 3,
+                "2": 1,
+                "3": 2,
+                "4": 21
+              }
+            }
+          },
+          "part2": {
+            "1": {
+              "response_count": 20,
+              "correct_count": 4,
+              "incorrect_count": 16,
+              "partial_credit_count": 14,
+              "zero_count": 2,
+              "mean_score_0_to_4": 1.85,
+              "score_percent": 46.25,
+              "score_distribution": {
+                "0": 2,
+                "1": 7,
+                "2": 7,
+                "4": 4
+              }
+            },
+            "2": {
+              "response_count": 20,
+              "correct_count": 7,
+              "incorrect_count": 13,
+              "partial_credit_count": 13,
+              "zero_count": 0,
+              "mean_score_0_to_4": 2.45,
+              "score_percent": 61.25000000000001,
+              "score_distribution": {
+                "1": 6,
+                "2": 6,
+                "3": 1,
+                "4": 7
+              }
+            },
+            "3": {
+              "response_count": 20,
+              "correct_count": 4,
+              "incorrect_count": 16,
+              "partial_credit_count": 14,
+              "zero_count": 2,
+              "mean_score_0_to_4": 2.05,
+              "score_percent": 51.24999999999999,
+              "score_distribution": {
+                "0": 2,
+                "1": 7,
+                "2": 3,
+                "3": 4,
+                "4": 4
+              }
+            }
+          }
+        }
+      }
     },
     {
       "model_key": "qwen_38_27b",
@@ -14981,6 +16627,295 @@
         }
       },
       "detail_file": "models/inkling_small.json"
+    },
+    {
+      "model_key": "step_5",
+      "display_name": "Step 5",
+      "provider": "stepfun",
+      "evaluation_model_ids": [],
+      "thinking_effort": "max",
+      "configuration_note": "Step 5 answered the 50 tasks in three rollouts through OpenRouter's chat completions route (stepfun/step-5) at maximum reasoning effort. Requests set max_tokens to 64,000, the model's output limit. Each request was one user message holding only the question text and its figure: no title, headings or system prompt. Answers cut off at the output limit were re-run; every attempt is counted in tokens and cost. Answers were graded by GPT-6 Luna at maximum reasoning effort. Cost uses OpenRouter's list price for Step 5 on 2026-12-11 ($1.00 input, $0.10 cached input, $2.70 output per 1M tokens).",
+      "mode": "direct_qa",
+      "detail_file": "models/step_5.json",
+      "summary": {
+        "rollout_count": 3,
+        "answer_count": 150,
+        "scores": {
+          "overall": {
+            "gpt_6_luna_max": {
+              "response_count": 150,
+              "correct_count": 58,
+              "incorrect_count": 92,
+              "partial_credit_count": 56,
+              "zero_count": 36,
+              "mean_score_0_to_4": 2.2866666666666666,
+              "score_percent": 57.166666666666664,
+              "score_distribution": {
+                "0": 36,
+                "1": 19,
+                "2": 19,
+                "3": 18,
+                "4": 58
+              }
+            },
+            "active": {
+              "response_count": 150,
+              "correct_count": 58,
+              "incorrect_count": 92,
+              "partial_credit_count": 56,
+              "zero_count": 36,
+              "mean_score_0_to_4": 2.2866666666666666,
+              "score_percent": 57.166666666666664,
+              "score_distribution": {
+                "0": 36,
+                "1": 19,
+                "2": 19,
+                "3": 18,
+                "4": 58
+              }
+            }
+          },
+          "part1": {
+            "gpt_6_luna_max": {
+              "response_count": 90,
+              "correct_count": 42,
+              "incorrect_count": 48,
+              "partial_credit_count": 17,
+              "zero_count": 31,
+              "mean_score_0_to_4": 2.2444444444444445,
+              "score_percent": 56.111111111111114,
+              "score_distribution": {
+                "0": 31,
+                "1": 5,
+                "2": 7,
+                "3": 5,
+                "4": 42
+              }
+            },
+            "active": {
+              "response_count": 90,
+              "correct_count": 42,
+              "incorrect_count": 48,
+              "partial_credit_count": 17,
+              "zero_count": 31,
+              "mean_score_0_to_4": 2.2444444444444445,
+              "score_percent": 56.111111111111114,
+              "score_distribution": {
+                "0": 31,
+                "1": 5,
+                "2": 7,
+                "3": 5,
+                "4": 42
+              }
+            }
+          },
+          "part2": {
+            "gpt_6_luna_max": {
+              "response_count": 60,
+              "correct_count": 16,
+              "incorrect_count": 44,
+              "partial_credit_count": 39,
+              "zero_count": 5,
+              "mean_score_0_to_4": 2.35,
+              "score_percent": 58.75,
+              "score_distribution": {
+                "0": 5,
+                "1": 14,
+                "2": 12,
+                "3": 13,
+                "4": 16
+              }
+            },
+            "active": {
+              "response_count": 60,
+              "correct_count": 16,
+              "incorrect_count": 44,
+              "partial_credit_count": 39,
+              "zero_count": 5,
+              "mean_score_0_to_4": 2.35,
+              "score_percent": 58.75,
+              "score_distribution": {
+                "0": 5,
+                "1": 14,
+                "2": 12,
+                "3": 13,
+                "4": 16
+              }
+            }
+          }
+        },
+        "by_rollout": {
+          "1": {
+            "response_count": 50,
+            "correct_count": 20,
+            "incorrect_count": 30,
+            "partial_credit_count": 21,
+            "zero_count": 9,
+            "mean_score_0_to_4": 2.46,
+            "score_percent": 61.5,
+            "score_distribution": {
+              "0": 9,
+              "1": 7,
+              "2": 6,
+              "3": 8,
+              "4": 20
+            }
+          },
+          "2": {
+            "response_count": 50,
+            "correct_count": 17,
+            "incorrect_count": 33,
+            "partial_credit_count": 19,
+            "zero_count": 14,
+            "mean_score_0_to_4": 2.08,
+            "score_percent": 52.0,
+            "score_distribution": {
+              "0": 14,
+              "1": 7,
+              "2": 7,
+              "3": 5,
+              "4": 17
+            }
+          },
+          "3": {
+            "response_count": 50,
+            "correct_count": 21,
+            "incorrect_count": 29,
+            "partial_credit_count": 16,
+            "zero_count": 13,
+            "mean_score_0_to_4": 2.32,
+            "score_percent": 57.99999999999999,
+            "score_distribution": {
+              "0": 13,
+              "1": 5,
+              "2": 6,
+              "3": 5,
+              "4": 21
+            }
+          }
+        },
+        "tokens": {
+          "response_count": 150,
+          "usage_record_count": 150,
+          "complete_usage_count": 150,
+          "missing_usage_count": 0,
+          "missing_cached_input_count": 0,
+          "complete": true,
+          "totals": {
+            "cached_input_tokens": 0,
+            "input_tokens": 121827,
+            "output_tokens": 1989653,
+            "total_tokens": 2111480
+          },
+          "known_totals": {
+            "cached_input_tokens": 0,
+            "input_tokens": 121827,
+            "output_tokens": 1989653,
+            "total_tokens": 2111480
+          }
+        },
+        "by_rollout_part": {
+          "part1": {
+            "1": {
+              "response_count": 30,
+              "correct_count": 14,
+              "incorrect_count": 16,
+              "partial_credit_count": 8,
+              "zero_count": 8,
+              "mean_score_0_to_4": 2.433333333333333,
+              "score_percent": 60.83333333333333,
+              "score_distribution": {
+                "0": 8,
+                "1": 2,
+                "2": 3,
+                "3": 3,
+                "4": 14
+              }
+            },
+            "2": {
+              "response_count": 30,
+              "correct_count": 12,
+              "incorrect_count": 18,
+              "partial_credit_count": 7,
+              "zero_count": 11,
+              "mean_score_0_to_4": 2.0,
+              "score_percent": 50.0,
+              "score_distribution": {
+                "0": 11,
+                "1": 3,
+                "2": 3,
+                "3": 1,
+                "4": 12
+              }
+            },
+            "3": {
+              "response_count": 30,
+              "correct_count": 16,
+              "incorrect_count": 14,
+              "partial_credit_count": 2,
+              "zero_count": 12,
+              "mean_score_0_to_4": 2.3,
+              "score_percent": 57.49999999999999,
+              "score_distribution": {
+                "0": 12,
+                "2": 1,
+                "3": 1,
+                "4": 16
+              }
+            }
+          },
+          "part2": {
+            "1": {
+              "response_count": 20,
+              "correct_count": 6,
+              "incorrect_count": 14,
+              "partial_credit_count": 13,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.5,
+              "score_percent": 62.5,
+              "score_distribution": {
+                "0": 1,
+                "1": 5,
+                "2": 3,
+                "3": 5,
+                "4": 6
+              }
+            },
+            "2": {
+              "response_count": 20,
+              "correct_count": 5,
+              "incorrect_count": 15,
+              "partial_credit_count": 12,
+              "zero_count": 3,
+              "mean_score_0_to_4": 2.2,
+              "score_percent": 55.00000000000001,
+              "score_distribution": {
+                "0": 3,
+                "1": 4,
+                "2": 4,
+                "3": 4,
+                "4": 5
+              }
+            },
+            "3": {
+              "response_count": 20,
+              "correct_count": 5,
+              "incorrect_count": 15,
+              "partial_credit_count": 14,
+              "zero_count": 1,
+              "mean_score_0_to_4": 2.35,
+              "score_percent": 58.75,
+              "score_distribution": {
+                "0": 1,
+                "1": 5,
+                "2": 5,
+                "3": 4,
+                "4": 5
+              }
+            }
+          }
+        }
+      }
     },
     {
       "model_key": "gemini_25_pro",

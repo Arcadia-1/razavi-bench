@@ -24,6 +24,7 @@ var PRICE={
   gemini_3_flash:[0.5,3,0.05],
   gemini_4_argon:[2,10,0.1],
   gemini_4_carbon:[2,10,0.1],
+  gemini_4_hydrogen:[1.5,7.5,0.075],
   gemini_4_neon:[3,15,0.15],
   gemma_4_31b_it:[0.2,0.4,0.2],
   glm_5_3_flash_260828_max:[0.15,0.5,0.03],
@@ -43,6 +44,7 @@ var PRICE={
   gpt_56_luna:[0.2,1.2,0.02],
   gpt_56_terra:[2,12,0.2],
   gpt_6_1_sol:[2,10,0.1],
+  gpt_6_2_astra:[8,40,0.4],
   gpt_6_2_sol:[2,10,0.1],
   gpt_6_astra:[10,50,1],
   gpt_6_luna:[0.1,0.5,0.01],
@@ -51,7 +53,9 @@ var PRICE={
   grok_46:[2,6,0.5],
   grok_4_7:[2,6,0.5],
   hy4:[0.417,1.2505,0.021],
+  hy4_flash:[0.07,0.281,0.003],
   inkling:[1,4.05,0.17],
+  inkling_2_mini:[0.06,0.24,0.012],
   inkling_small:[0.45,1.2,0.1],
   kimi_31_pro:[2,10,0.2],
   kimi_k27:[0.6,3.5,0.16],
@@ -64,6 +68,7 @@ var PRICE={
   mistral_large_2512:[0.5,1.5,0.05],
   mistral_large_4_0:[0.7,2.1,0.07],
   mistral_medium_35:[1.5,7.5,1.5],
+  muse_ember_11:[0,0,0],
   muse_spark_12:[1.25,4.25,0.15],
   muse_spark_13:[1.25,4.25,0.15],
   muse_wonder_full_10:[4,20,0.2],
@@ -77,8 +82,10 @@ var PRICE={
   qwen_37_plus:[0.32,1.28,0.064],
   qwen_38_27b:[0.15,1.875,0.0375],
   qwen_38_max:[2,6,0.25],
+  qwen_4_35b_a3b:[0.06,0.36,0.003],
   qwen_4_max:[1.425,4.275,0.07125],
-  step_37_flash:[0.2,1.15,0.04]
+  step_37_flash:[0.2,1.15,0.04],
+  step_5:[1,2.7,0.1]
 };
 // Self-hosted checkpoints are priced at OpenRouter's list price for the same model, like every other entry.
 var NO_API_COST={};

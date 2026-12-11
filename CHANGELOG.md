@@ -2,6 +2,10 @@
 
 Notable changes to Razavi-Bench, newest first, by commit date.
 
+## 2026-12-11
+
+1. Added seven models (85 total on the leaderboard): Gemini 4 Hydrogen (96.5%, fourth overall), GPT-6.2 Astra (94.3%, ninth overall), Muse Ember 1.1 (85.2%), Hy4 Flash (81.3%, open-weights), Qwen 4 35B A3B (72.0%, open-weights), Inkling 2 Mini (68.0%, open-weights), and Step 5 (57.2%, open-weights).
+
 ## 2026-12-03
 
 1. Added MiniMax M4 at 94.3% (Part 1 99.4%, Part 2 86.7%), seventh overall, first among open-weights models, and up 21.7 points over MiniMax M3.1 Flash.
