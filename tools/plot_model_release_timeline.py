@@ -53,6 +53,7 @@ PROVIDER_STYLE = {
 EXTRA_LABEL_KEYS = {
     "gemini_4_neon",
     "claude_fable_52",
+    "gpt_6_3_astra",
     "gpt_6_2_sol",
     "qwen_4_max",
     "glm_5_4",

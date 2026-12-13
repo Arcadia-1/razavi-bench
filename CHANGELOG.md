@@ -2,6 +2,10 @@
 
 Notable changes to Razavi-Bench, newest first, by commit date.
 
+## 2026-12-13
+
+1. Added GPT-6.3 Astra (released 2026-12-11, `max`) at 95.7% (Part 1 100.0%, Part 2 89.2%), sixth overall and top OpenAI model (+1.3 points over GPT-6.2 Astra; 86 total models).
+
 ## 2026-12-11
 
 1. Added Gemini 4 Hydrogen (released 2026-11-12, `xhigh`) at 96.5% (Part 1 99.7%, Part 2 91.7%), fourth overall.
