@@ -14,6 +14,7 @@ var PRICE={
   claude_sonnet_46:[3,15,0.3],
   deepseek_v41_flash:[0.006,0.5,0.005],
   deepseek_v41_flash_1017:[0.006,0.5,0.005],
+  deepseek_v41_flash_1214:[0.036,0.5,0.01],
   gemini_25_flash_lite:[0.1,0.4,0.01],
   gemini_25_pro:[1.25,10,0.125],
   gemini_31:[2,12,0.2],

@@ -2,6 +2,10 @@
 
 Notable changes to Razavi-Bench, newest first, by commit date.
 
+## 2026-12-16
+
+1. Added open-weights model DeepSeek V4.1 Flash 1214 (released 2026-12-14, `max`) at 88.2% (Part 1 98.6%, Part 2 72.5%), 20th overall and 3rd among open-weights models (+10.8 points over DeepSeek V4.1 Flash 1017; 26 open-weights, 87 total models).
+
 ## 2026-12-13
 
 1. Added GPT-6.3 Astra (released 2026-12-11, `max`) at 95.7% (Part 1 100.0%, Part 2 89.2%), sixth overall and top OpenAI model (+1.3 points over GPT-6.2 Astra; 86 total models).

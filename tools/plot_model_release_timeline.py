@@ -55,6 +55,7 @@ EXTRA_LABEL_KEYS = {
     "claude_fable_52",
     "gpt_6_3_astra",
     "gpt_6_2_sol",
+    "deepseek_v41_flash_1214",
     "qwen_4_max",
     "glm_5_4",
     "nova_pro",
