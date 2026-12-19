@@ -50,26 +50,41 @@ class DirectQaOpenRouterTests(unittest.TestCase):
         self.assertEqual(len(result["attempts"]), 1)
         post.assert_called_once()
 
-    def test_call_model_retries_a_truncated_answer(self) -> None:
+    def test_call_model_does_not_retry_truncated_answer_by_default(self) -> None:
         truncated = {
             "model": "google/example",
             "choices": [{"message": {"content": ""}, "finish_reason": "length"}],
-            "usage": {"prompt_tokens": 2, "completion_tokens": 128, "total_tokens": 130},
+            "usage": {"prompt_tokens": 2, "completion_tokens": 128, "total_tokens": 130, "cost": 0.49},
         }
         complete = {
             "model": "google/example",
             "choices": [{"message": {"content": "answer"}, "finish_reason": "stop"}],
-            "usage": {"prompt_tokens": 2, "completion_tokens": 3, "total_tokens": 5},
+            "usage": {"prompt_tokens": 2, "completion_tokens": 3, "total_tokens": 5, "cost": 0.01},
         }
-        with mock.patch.object(COMMON, "post_json", side_effect=[truncated, complete]), mock.patch.object(COMMON.time, "sleep"):
+        with mock.patch.object(COMMON, "post_json", return_value=truncated) as post, mock.patch.object(COMMON.time, "sleep"):
             result = DIRECT.call_model("https://example.test/v1/chat/completions", "not-a-real-key", {}, 5, 3)
+        self.assertFalse(result["ok"])
+        self.assertEqual(post.call_count, 1)
+        self.assertEqual(result["finish_reason"], "length")
+        self.assertAlmostEqual(COMMON.attempts_cost(result["attempts"], result["usage"]), 0.49)
+
+        with mock.patch.object(COMMON, "post_json", side_effect=[truncated, complete]), mock.patch.object(COMMON.time, "sleep"):
+            result = DIRECT.call_model("https://example.test/v1/chat/completions", "not-a-real-key", {}, 5, 3, retry_on_length=True)
         self.assertTrue(result["ok"])
         self.assertEqual(result["answer"], "answer")
         self.assertEqual([a["finish_reason"] for a in result["attempts"]], ["length", "stop"])
-        with mock.patch.object(COMMON, "post_json", return_value=truncated) as post, mock.patch.object(COMMON.time, "sleep"):
-            result = DIRECT.call_model("https://example.test/v1/chat/completions", "not-a-real-key", {}, 5, 2)
+        self.assertAlmostEqual(COMMON.attempts_cost(result["attempts"], result["usage"]), 0.50)
+
+    def test_call_model_does_not_retry_http_402(self) -> None:
+        err = COMMON.urllib.error.HTTPError("https://example.test/v1/chat/completions", 402, "Payment Required", {}, None)
+        try:
+            with mock.patch.object(COMMON, "post_json", side_effect=err) as post, mock.patch.object(COMMON.time, "sleep"):
+                result = DIRECT.call_model("https://example.test/v1/chat/completions", "not-a-real-key", {}, 5, 3)
+        finally:
+            err.close()
         self.assertFalse(result["ok"])
-        self.assertEqual(post.call_count, 2)
+        self.assertEqual(post.call_count, 1)
+        self.assertIn("402", result["error"])
 
     def test_resolve_effort_checks_the_listed_efforts(self) -> None:
         muse = {"supported_efforts": ["max", "xhigh", "high", "medium", "low", "minimal"]}
@@ -274,7 +289,7 @@ class DirectQaOpenRouterTests(unittest.TestCase):
         task_slug = "part1-001-double-length-and-width-mosfet-its-intrinsic"
         captured_bodies: list[dict] = []
 
-        def fake_call_model(url, key, body, timeout, retries):
+        def fake_call_model(url, key, body, timeout, retries, retry_on_length=False):
             captured_bodies.append(body)
             return {
                 "ok": True,

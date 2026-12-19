@@ -234,16 +234,36 @@ def post_stream(url: str, key: str, body: dict[str, Any], timeout: int) -> dict[
     return {"model": model, "choices": [{"message": {"content": "".join(content)}, "finish_reason": finish_reason}], "usage": usage or {}}
 
 
-def call_model(url: str, key: str, body: dict[str, Any], timeout: int, retries: int) -> dict[str, Any]:
+NON_RETRYABLE_HTTP_CODES = {400, 401, 402, 403, 404}
+
+
+def attempts_cost(attempts: list[dict[str, Any]], fallback_usage: dict[str, Any] | None = None) -> float:
+    """Sum OpenRouter cost across every attempt so retry burn is never hidden."""
+    costs = [float((a.get("usage") or {}).get("cost") or 0) for a in attempts if isinstance(a, dict)]
+    if any(c > 0 for c in costs):
+        return sum(costs)
+    return float((fallback_usage or {}).get("cost") or 0)
+
+
+def call_model(
+    url: str,
+    key: str,
+    body: dict[str, Any],
+    timeout: int,
+    retries: int,
+    retry_on_length: bool = False,
+) -> dict[str, Any]:
     attempts = []
     for attempt in range(1, retries + 1):
         try:
             response = (post_stream if body.get("stream") else post_json)(url, key, body, timeout)
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, json.JSONDecodeError) as exc:
             # Long reasoning requests sometimes lose the connection mid-response
-            # (e.g. RemoteDisconnected); retry those like any other transient failure.
+            # (e.g. RemoteDisconnected); retry transient failures, but never retry
+            # permanent client/billing errors such as 400/401/402/403/404.
             attempts.append({"attempt": attempt, "error": redact(exc)})
-            if attempt == retries:
+            non_retryable = isinstance(exc, urllib.error.HTTPError) and exc.code in NON_RETRYABLE_HTTP_CODES
+            if non_retryable or attempt == retries:
                 return {"ok": False, "answer": "", "finish_reason": "", "response_model": "", "usage": {}, "attempts": attempts, "error": redact(exc)}
             time.sleep(1.5 * attempt)
             continue
@@ -256,8 +276,10 @@ def call_model(url: str, key: str, body: dict[str, Any], timeout: int, retries: 
         total = int(usage.get("total_tokens") or 0)
         valid = bool(answer.strip() and finish_reason == "stop" and model and total > 0)
         attempts.append({"attempt": attempt, "status": 200, "finish_reason": finish_reason, "usage": usage})
-        # A truncated or empty answer (e.g. reasoning used the whole max_tokens budget)
-        # is a property of this sample, not the task, so draw a fresh one.
+        # Do not blindly retry finish_reason == "length" unless --retry-on-length is
+        # explicitly enabled: retrying max-token truncations burns full output cost repeatedly.
+        if finish_reason == "length" and not retry_on_length:
+            return {"ok": False, "answer": answer, "finish_reason": finish_reason, "response_model": model, "usage": usage, "attempts": attempts, "error": "truncated at max_tokens (finish_reason=length)"}
         if not valid and attempt < retries:
             time.sleep(1.5 * attempt)
             continue

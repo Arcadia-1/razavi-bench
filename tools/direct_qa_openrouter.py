@@ -18,6 +18,7 @@ from direct_qa_openrouter_common import (
     DEFAULT_SMOKE_TASKS,
     REPO_ROOT,
     append_jsonl,
+    attempts_cost,
     build_content,
     call_model,
     canonicalize,
@@ -244,8 +245,9 @@ def execute(args: argparse.Namespace, smoke: bool = False) -> dict[str, Any]:
     failures = []
     expected_total = len(tasks) * len(rollouts)
     gen_done = len(done)
-    running_cost = sum(float((row.get("usage") or {}).get("cost") or 0) for row in read_jsonl(raw_path)) if args.resume else 0.0
-    print(f"model={args.model} effort={args.effort} stream={bool(getattr(args, 'stream', False))} expected={expected_total} completed={len(done)} pending={len(jobs)}", flush=True)
+    running_cost = sum(attempts_cost(row.get("attempts") or [], row.get("usage")) for row in read_jsonl(raw_path)) if args.resume else 0.0
+    retry_on_length = bool(getattr(args, "retry_on_length", False))
+    print(f"model={args.model} effort={args.effort} stream={bool(getattr(args, 'stream', False))} retry_on_length={retry_on_length} expected={expected_total} completed={len(done)} pending={len(jobs)}", flush=True)
 
     live_judge: LiveJudge | None = None
     if getattr(args, "live_judge", False):
@@ -277,6 +279,8 @@ def execute(args: argparse.Namespace, smoke: bool = False) -> dict[str, Any]:
                     if row.get("task_slug") in task_slugs and str(row.get("answer") or "").strip():
                         live_judge.submit(row)
 
+    billing_halted = threading.Event()
+
     def one(job):
         rollout, task = job
         content, figures = build_content(root, task)
@@ -286,8 +290,12 @@ def execute(args: argparse.Namespace, smoke: bool = False) -> dict[str, Any]:
         or_providers = getattr(args, "openrouter_provider", None) or []
         if or_providers:
             body["provider"] = {"only": list(or_providers), "allow_fallbacks": False}
-        result = call_model(url, key, body, args.timeout, args.max_retries)
         request = {"reasoning": body.get("reasoning") or {"effort": body.get("reasoning_effort"), "thinking": body.get("thinking"), "chat_template_kwargs": body.get("chat_template_kwargs")}, "sampling": {k: body[k] for k in ("temperature", "top_p") if k in body}, "content_blocks": [part["type"] for part in content]}
+        if billing_halted.is_set():
+            return rollout, task, figures, {"ok": False, "answer": "", "finish_reason": "", "response_model": "", "usage": {}, "attempts": [], "error": "aborted after HTTP 402 Payment Required"}, request
+        result = call_model(url, key, body, args.timeout, args.max_retries, retry_on_length=retry_on_length)
+        if not result["ok"] and "HTTP Error 402" in str(result.get("error") or ""):
+            billing_halted.set()
         return rollout, task, figures, result, request
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as pool:
@@ -298,7 +306,7 @@ def execute(args: argparse.Namespace, smoke: bool = False) -> dict[str, Any]:
             usage = result.get("usage") or {}
             comp_tokens = int(usage.get("completion_tokens") or 0)
             reason_tokens = int((usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0)
-            cost = float(usage.get("cost") or 0)
+            cost = attempts_cost(result.get("attempts") or [], usage)
             running_cost += cost
             if result["ok"]:
                 record = public_record(task, rollout, figures, result, args)
@@ -315,7 +323,7 @@ def execute(args: argparse.Namespace, smoke: bool = False) -> dict[str, Any]:
                 failures.append({"task_slug": task["task_slug"], "rollout": rollout, "error": result["error"]})
                 print(
                     f"[gen {gen_done}/{expected_total}] r{rollout} {task['task_slug']} FAIL "
-                    f"finish={result.get('finish_reason')} err={result['error']} | fail={len(failures)}",
+                    f"finish={result.get('finish_reason')} cost=${cost:.3f} err={result['error']} | total_cost=${running_cost:.2f} fail={len(failures)}",
                     flush=True,
                 )
 
@@ -411,6 +419,7 @@ def add_run_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--timeout", type=int, default=5400)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--max-retries", type=int, default=3)
+    parser.add_argument("--retry-on-length", action="store_true", help="retry responses truncated at max_tokens (finish_reason=length); disabled by default to avoid burning credits")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--stream", action="store_true", help="stream chat completions to keep long reasoning connections alive and detect stalls quickly")
     parser.add_argument("--openrouter-provider", action="append", default=[], help="restrict OpenRouter routing to specific provider slug(s)/tag(s), e.g. google-vertex/global")
