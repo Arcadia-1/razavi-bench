@@ -43,6 +43,7 @@ PROVIDER_SHADES = {
     "meta": ["#8B1E1E"],
     "bytedance": ["#D97706"],
     "deepseek": ["#2563EB"],
+    "nexagi": ["#0D9488"],
 }
 FALLBACK = "#64748B"
 

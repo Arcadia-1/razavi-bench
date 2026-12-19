@@ -2,6 +2,12 @@
 
 Notable changes to Razavi-Bench, newest first, by commit date.
 
+## 2026-12-19
+
+1. Added Gemini Helium (released 2026-12-18, `xhigh`) at 96.5% (Part 1 100.0%, Part 2 91.3%), tied fourth overall with Gemini 4 Hydrogen (92 total models).
+2. Added four open-weights models (30 open-weights total): Mistral 5 Flash (released 2026-12-17, `max`) at 81.2% (Part 1 89.2%, Part 2 69.2%; +10.0 points over Mistral Large 4), Muse Glimmer 1.5 (released 2026-12-18, `xhigh`, 30B dense) at 80.2% (Part 1 90.8%, Part 2 64.2%), Mistral 5 Nano (released 2026-12-17, `max`) at 75.3% (Part 1 84.7%, Part 2 61.3%), and Nex-IC (released 2026-12-17, `thinking`) at 75.2% (Part 1 81.1%, Part 2 66.3%).
+3. Hardened `tools/direct_qa_openrouter.py` so `finish_reason=length` and HTTP 4xx/402 errors are no longer retried by default, queued workers halt on HTTP 402, and live `total_cost` sums every attempt.
+
 ## 2026-12-16
 
 1. Added open-weights model DeepSeek V4.1 Flash 1214 (released 2026-12-14, `max`) at 88.2% (Part 1 98.6%, Part 2 72.5%), 20th overall and 3rd among open-weights models (+10.8 points over DeepSeek V4.1 Flash 1017; 26 open-weights, 87 total models).

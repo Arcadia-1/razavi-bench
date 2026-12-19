@@ -47,11 +47,13 @@ PROVIDER_STYLE = {
     "nvidia": ("NVIDIA", "#76B900"),
     "amazon": ("Amazon", "#EA580C"),
     "tencent": ("Tencent", "#0052D9"),
+    "nexagi": ("Nex AGI", "#0D9488"),
 }
 
 # Notable non-frontier models to label in addition to every overall & open-weights frontier point.
 EXTRA_LABEL_KEYS = {
     "gemini_4_neon",
+    "gemini_helium",
     "claude_fable_52",
     "gpt_6_3_astra",
     "gpt_6_2_sol",
