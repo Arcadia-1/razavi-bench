@@ -2,6 +2,10 @@
 
 Notable changes to Razavi-Bench, newest first, by commit date.
 
+## 2026-12-20
+
+1. Backfilled four historical timeline models (96 total models, 33 open-weights): Pixtral Large 2502 (2025-02, open-weights, `default`) at 28.5% (Part 1 26.9%, Part 2 30.8%), Gemma 3 27B IT (2025-03-12, open-weights, `default`) at 24.0% (Part 1 19.7%, Part 2 30.4%), GLM 4.6V (2025-12-08, open-weights, `high`) at 41.7% (Part 1 40.3%, Part 2 43.8%), and Grok 4.20 (2026-03-09, `high`) at 57.8% (Part 1 58.9%, Part 2 56.3%).
+
 ## 2026-12-19
 
 1. Added Gemini Helium (released 2026-12-18, `xhigh`) at 96.5% (Part 1 100.0%, Part 2 91.3%), tied fourth overall with Gemini 4 Hydrogen (92 total models).
