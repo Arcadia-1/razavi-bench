@@ -6905,8 +6905,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "It recognizes that oscillation makes the static small-signal model inadequate, but concludes the resistance changes because the transconductances vary. It misses the capacitive charging mechanism and the key result that RX remains on the order of the MOS on-resistance, not much higher.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It recognizes that the static diode-connected model is not directly applicable during oscillation, but attributes the change only to time-varying transconductances. It misses the dominant capacitive charging mechanism and the result that RX remains on the same order of magnitude rather than becoming substantially higher.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -6968,8 +6968,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "It recognizes that oscillation makes the static small-signal model inadequate, but concludes the resistance changes because the transconductances vary. It misses the capacitive charging mechanism and the key result that RX remains on the order of the MOS on-resistance, not much higher.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It attributes the change to time-varying transconductances and operating conditions, but misses the dominant mechanism: supply current from charging and discharging the node capacitances. It gives no capacitive resistance relation or correct order-of-magnitude conclusion.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7031,8 +7031,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "It recognizes that oscillation makes the static small-signal model inadequate, but concludes the resistance changes because the transconductances vary. It misses the capacitive charging mechanism and the key result that RX remains on the order of the MOS on-resistance, not much higher.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It says oscillation changes the resistance because the transconductances vary with time, but misses the dominant capacitive charging/discharging mechanism and the relation RX ≈ 1/(3f0CL). It gives no sound conclusion about the resistance’s magnitude.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7472,8 +7472,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 3,
           "is_full_credit": false,
-          "rationale": "Correctly identifies stronger transconductance and regeneration as improving speed, and notes the added capacitance. However, it concludes speed generally improves without stating that the benefit is initial and can diminish or reverse beyond an optimum width.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Identifies the regeneration benefit and added node capacitance, and gives the initial speed-improvement trend. However, it concludes widening generally improves speed without stating the non-monotonic tradeoff or that excessive width eventually degrades speed.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7535,8 +7535,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 3,
           "is_full_credit": false,
-          "rationale": "Correctly identifies stronger transconductance and regeneration as improving speed, and notes the added capacitance. However, it concludes speed generally improves without stating that the benefit is initial and can diminish or reverse beyond an optimum width.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Correctly identifies stronger PMOS regeneration and increased node capacitance as competing effects, and captures the speed benefit of widening. It does not explain the non-monotonic trend or that speed eventually degrades beyond an optimum width.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7598,8 +7598,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 3,
           "is_full_credit": false,
-          "rationale": "Correctly identifies stronger transconductance and regeneration as improving speed, and notes the added capacitance. However, it concludes speed generally improves without stating that the benefit is initial and can diminish or reverse beyond an optimum width.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Identifies the competing effects of stronger PMOS regeneration and increased node capacitance, and concludes that widening improves speed. However, it does not identify the non-monotonic tradeoff or optimum width, and overstates that widening generally improves speed.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9362,8 +9362,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims CT generally reduces phase noise by shunting tail-node noise, but misses the nonmonotonic effect: class-C operation can improve phase noise, while flicker-noise upconversion or excessive CT can worsen it.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It concludes that adding CT generally reduces phase noise through tail-node noise shunting, missing the nonmonotonic behavior and the class-C improvement and degradation regimes.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9425,8 +9425,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims CT generally reduces phase noise by shunting tail-node noise, but misses the nonmonotonic effect: class-C operation can improve phase noise, while flicker-noise upconversion or excessive CT can worsen it.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It claims CT generally reduces phase noise by shunting noise at the tail node, missing the nonmonotonic behavior and the class-C improvement and degradation mechanisms.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9488,8 +9488,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims CT generally reduces phase noise by shunting tail-node noise, but misses the nonmonotonic effect: class-C operation can improve phase noise, while flicker-noise upconversion or excessive CT can worsen it.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "The answer claims that adding CT generally reduces phase noise through tail-node noise shunting, but misses the key nonmonotonic behavior, including the class-C improvement regime and possible degradation.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }

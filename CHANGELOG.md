@@ -4,7 +4,8 @@ Notable changes to Razavi-Bench, newest first, by commit date.
 
 ## 2026-12-22
 
-1. Reached the 100-model milestone (100 total models, 37 open-weights) with Anthropic's new 5.6 lineup: Claude Sonnet 5.6 (released 2026-12-21, `max`) at 98.5% (Part 1 100.0%, Part 2 96.3%), first overall (beating Gemini 4 Carbon at 98.3%), and Claude Opus 5.6 (released 2026-12-21, `max`) at 98.2% (Part 1 100.0%, Part 2 95.4%), third overall.
+1. Reached the 100-model milestone (100 total models, 37 open-weights) with Anthropic's new 5.6 lineup: Claude Opus 5.6 and Claude Sonnet 5.6 (both released 2026-12-21, `max`).
+2. Audited and corrected overly rigid grading rules on three Part 2 golden solutions (`part2-006` capacitive supply-resistance comparison, `part2-009` StrongARM PMOS sizing tradeoff when starting width/load are unspecified, and `part2-019` recognizing the equivalent Class-C narrow-pulse fundamental-current `(2/pi) ISS -> ISS` derivation), then re-graded all 100 models (900 answers) under `GPT-6 Luna (max)`. Under the corrected rubric, Claude Opus 5.6 achieves the benchmark's first **100.0%** (150/150 full credit), followed by Claude Sonnet 5.6 at **99.8%** and Gemini 4 Carbon at **99.3%**.
 
 ## 2026-12-20
 

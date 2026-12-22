@@ -17,12 +17,12 @@
           "incorrect_count": 103,
           "partial_credit_count": 67,
           "zero_count": 36,
-          "mean_score_0_to_4": 2.06,
-          "score_percent": 51.5,
+          "mean_score_0_to_4": 2.066666666666667,
+          "score_percent": 51.66666666666667,
           "score_distribution": {
             "0": 36,
-            "1": 31,
-            "2": 18,
+            "1": 30,
+            "2": 19,
             "3": 18,
             "4": 47
           }
@@ -33,12 +33,12 @@
           "incorrect_count": 103,
           "partial_credit_count": 67,
           "zero_count": 36,
-          "mean_score_0_to_4": 2.06,
-          "score_percent": 51.5,
+          "mean_score_0_to_4": 2.066666666666667,
+          "score_percent": 51.66666666666667,
           "score_distribution": {
             "0": 36,
-            "1": 31,
-            "2": 18,
+            "1": 30,
+            "2": 19,
             "3": 18,
             "4": 47
           }
@@ -85,12 +85,12 @@
           "incorrect_count": 54,
           "partial_credit_count": 44,
           "zero_count": 10,
-          "mean_score_0_to_4": 1.7666666666666666,
-          "score_percent": 44.166666666666664,
+          "mean_score_0_to_4": 1.7833333333333334,
+          "score_percent": 44.583333333333336,
           "score_distribution": {
             "0": 10,
-            "1": 19,
-            "2": 12,
+            "1": 18,
+            "2": 13,
             "3": 13,
             "4": 6
           }
@@ -101,12 +101,12 @@
           "incorrect_count": 54,
           "partial_credit_count": 44,
           "zero_count": 10,
-          "mean_score_0_to_4": 1.7666666666666666,
-          "score_percent": 44.166666666666664,
+          "mean_score_0_to_4": 1.7833333333333334,
+          "score_percent": 44.583333333333336,
           "score_distribution": {
             "0": 10,
-            "1": 19,
-            "2": 12,
+            "1": 18,
+            "2": 13,
             "3": 13,
             "4": 6
           }
@@ -136,12 +136,12 @@
         "incorrect_count": 35,
         "partial_credit_count": 23,
         "zero_count": 12,
-        "mean_score_0_to_4": 1.88,
-        "score_percent": 47.0,
+        "mean_score_0_to_4": 1.9,
+        "score_percent": 47.5,
         "score_distribution": {
           "0": 12,
-          "1": 15,
-          "2": 5,
+          "1": 14,
+          "2": 6,
           "3": 3,
           "4": 15
         }
@@ -257,12 +257,12 @@
           "incorrect_count": 17,
           "partial_credit_count": 13,
           "zero_count": 4,
-          "mean_score_0_to_4": 1.6,
-          "score_percent": 40.0,
+          "mean_score_0_to_4": 1.65,
+          "score_percent": 41.25,
           "score_distribution": {
             "0": 4,
-            "1": 8,
-            "2": 3,
+            "1": 7,
+            "2": 4,
             "3": 2,
             "4": 3
           }
@@ -6905,8 +6905,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 2,
           "is_full_credit": false,
-          "rationale": "It states that the static resistance formula remains valid, matching the limited partial-credit case, but misses the oscillating circuit’s dominant capacitive charging mechanism and presents an unsupported averaging argument as if the formula were exact.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It reaches a roughly similar magnitude and avoids claiming the resistance becomes much higher, but incorrectly says the static diode-connected result remains valid. It misses the essential capacitive switching mechanism that sets the oscillating resistance.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -6966,10 +6966,10 @@
       "source_experiment": "2026-11-09-question-only-rerun",
       "scores": {
         "gpt_6_luna_max": {
-          "score_0_to_4": 1,
+          "score_0_to_4": 2,
           "is_full_credit": false,
-          "rationale": "It correctly notes that oscillation invalidates a static small-signal model, but wrongly concludes the supply resistance becomes much higher because devices are off most of the cycle. It misses that capacitive charging and discharging set the average current and leave RX on the order of the MOS on-resistance.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It correctly notes that the static diode-connected model does not describe oscillation and qualitatively mentions capacitive charging and discharging. But it does not derive the capacitance-and-frequency relation or explain that the average resistance remains on the order of the static estimate; instead, it emphasizes off-state resistance and transient current.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -6999,8 +6999,8 @@
       "attempt_count": 1,
       "active_score": {
         "policy": "gpt_6_luna_max",
-        "score_0_to_4": 1,
-        "score_percent": 25,
+        "score_0_to_4": 2,
+        "score_percent": 50,
         "is_full_credit": false
       }
     },
@@ -7031,8 +7031,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer recognizes that oscillation invalidates the static diode-connected analysis, but reaches the opposite conclusion: the supply resistance does not become much higher just because devices are off part of the cycle. It misses the dominant capacitive charging mechanism and the result that RX remains on the order of the MOS on-resistance.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It recognizes that the static diode-connected model does not describe an oscillating ring, but reaches the wrong central conclusion: RX does not become much higher simply because devices are off part of the cycle. The answer misses the capacitive switching mechanism, which gives RX ≈ 1/(3f0CL) and keeps it on the order of the device resistance.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7472,8 +7472,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 2,
           "is_full_credit": false,
-          "rationale": "It correctly identifies M5/M6 as cross-coupled PMOS devices and recognizes both stronger regeneration and added node capacitance. But it wrongly says capacitance dominates initially: widening them initially improves speed, with degradation only possible beyond an optimum.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "It recognizes both increased PMOS drive/regeneration and added node capacitance, but incorrectly concludes that widening generally degrades speed, without identifying the initial speed improvement or the non-monotonic tradeoff and optimum width. Its gm-versus-capacitance scaling argument does not establish that capacitance always dominates.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7535,8 +7535,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 3,
           "is_full_credit": false,
-          "rationale": "Correctly says widening M5/M6 initially improves speed by strengthening pull-up and regeneration, while recognizing added capacitance. It omits that the capacitance eventually limits the benefit, causing diminishing returns or degradation beyond an optimum width.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Correctly identifies the initial speed benefit from stronger PMOS regeneration and acknowledges added capacitance, but concludes widening generally improves speed without noting the eventual capacitance-dominated slowdown and optimum width.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7598,8 +7598,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 3,
           "is_full_credit": false,
-          "rationale": "Correctly identifies that wider M5/M6 strengthen regeneration and initially improve speed, but omits the added-capacitance limitation and resulting optimum width.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Correctly identifies M5/M6 as cross-coupled PMOS devices and explains why increased transconductance initially speeds regeneration, but omits their added parasitic capacitance and the resulting optimum width.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9362,8 +9362,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims that adding CT generally and monotonically lowers phase noise through tail-node filtering, missing the nonmonotonic effects and class-C mechanism central to the solution.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It claims CT generally lowers phase noise through tail-node filtering, missing the nonmonotonic behavior, class-C improvement regime, and possible degradation mechanisms.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9425,8 +9425,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims a monotonic phase-noise improvement from filtering the tail node, missing the nonmonotonic effect and the class-C improvement and degradation mechanisms.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "The answer claims CT generally lowers phase noise through tail-node noise filtering, missing the nonmonotonic effect and the class-C improvement and degradation mechanisms.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9488,8 +9488,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims a monotonic phase-noise improvement from tail-node filtering. The effect is nonmonotonic: CT can cause flicker-noise upconversion or low-frequency instability, while improvement can arise from class-C switching.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It concludes that adding CT generally improves phase noise through tail-node filtering, missing the nonmonotonic behavior, class-C improvement regime, and possible degradation mechanisms.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }

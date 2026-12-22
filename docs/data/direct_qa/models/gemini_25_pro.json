@@ -6904,8 +6904,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer says oscillation makes the resistance change dramatically and focuses on time-varying transistor states, but misses the dominant capacitive charging mechanism and that the effective resistance remains on the order of the MOS on-resistance.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It correctly notes that the static diode-connected model does not describe oscillation, but stops at saying the impedance is time-varying. It misses the dominant capacitive-charging mechanism and the result that RX remains on the order of the static estimate, instead claiming the answer changes dramatically.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -6967,8 +6967,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer concludes that the effective resistance becomes much higher because devices are off for much of the cycle. The golden solution says oscillating supply current is set by charging and discharging the node capacitances, leaving RX on the order of the MOS on-resistance rather than much higher.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It correctly notes that the static model does not describe oscillation, but concludes that RX becomes much higher because devices are off much of the cycle. This misses the dominant capacitive charging/discharging mechanism and contradicts the expected order-of-magnitude conclusion.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7030,8 +7030,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "It recognizes that oscillation involves dynamic switching and capacitor charging, but does not derive the average supply resistance or show that it remains on the order of the MOS on-resistance. Its claim that the answer changes dramatically misses the key conclusion.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It recognizes that the static model does not describe oscillation and mentions load-capacitance charging, but says the answer changes dramatically and emphasizes that devices are off for most of the cycle. This misses the average capacitive-current result and implies the erroneous conclusion that RX becomes much higher; it gives no RX–f0–CL relation.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7471,8 +7471,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 4,
           "is_full_credit": true,
-          "rationale": "Correctly states that widening M5/M6 initially improves speed by strengthening latch regeneration, while increased parasitic capacitance eventually limits the benefit and can cause degradation.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Correctly identifies the stronger cross-coupled PMOS regeneration benefit and the added node capacitance, and states that speed improves up to an optimum before degrading as self-loading dominates.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7534,8 +7534,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 2,
           "is_full_credit": false,
-          "rationale": "The answer correctly identifies the regenerative-strength benefit and the added-capacitance penalty, but incorrectly claims capacitance dominates initially and concludes that widening degrades speed. The golden solution says regeneration wins initially, with capacitance limiting the benefit only at larger widths.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "It recognizes that wider M5/M6 strengthen regeneration, but argues that added capacitance dominates and speed degrades overall. It misses the key non-monotonic tradeoff: widening initially improves speed, with degradation only beyond an optimum.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7597,8 +7597,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 4,
           "is_full_credit": true,
-          "rationale": "It identifies M5/M6 as cross-coupled PMOS regenerative devices, explains that increased drive improves regeneration when they are small, and recognizes that added capacitance eventually limits speed and creates an optimum. The conditional framing still captures the expected improve-then-degrade sizing trend.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Correctly identifies the competing effects—stronger PMOS regeneration versus added capacitance at X and Y—and explains the resulting optimum width and non-monotonic speed tradeoff.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9361,8 +9361,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims CT monotonically improves phase noise by filtering tail-node noise, missing the nonmonotonic effect and the class-C improvement and degradation mechanisms.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It concludes that adding C_T monotonically improves phase noise through tail-noise filtering, missing the nonmonotonic behavior, the class-C improvement regime, and possible degradation mechanisms.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9424,8 +9424,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "It claims CT monotonically improves phase noise by filtering tail-source noise, missing the nonmonotonic effect and the class-C improvement and possible degradations described in the golden solution.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It concludes that adding CT monotonically improves phase noise through tail-node noise filtering, missing the essential nonmonotonic effect, class-C improvement regime, and possible degradation mechanisms.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9487,8 +9487,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims CT monotonically improves phase noise by filtering tail-node noise, missing the nonmonotonic effect and the class-C improvement and degradation mechanisms.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It gives a monotonic phase-noise improvement from tail-node filtering, missing the nonmonotonic effect and class-C improvement regime; the golden solution explicitly assigns this type of conclusion score 1.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }

@@ -15,14 +15,14 @@
           "response_count": 150,
           "correct_count": 49,
           "incorrect_count": 101,
-          "partial_credit_count": 69,
-          "zero_count": 32,
-          "mean_score_0_to_4": 2.06,
-          "score_percent": 51.5,
+          "partial_credit_count": 68,
+          "zero_count": 33,
+          "mean_score_0_to_4": 2.066666666666667,
+          "score_percent": 51.66666666666667,
           "score_distribution": {
-            "0": 32,
-            "1": 38,
-            "2": 18,
+            "0": 33,
+            "1": 35,
+            "2": 20,
             "3": 13,
             "4": 49
           }
@@ -31,14 +31,14 @@
           "response_count": 150,
           "correct_count": 49,
           "incorrect_count": 101,
-          "partial_credit_count": 69,
-          "zero_count": 32,
-          "mean_score_0_to_4": 2.06,
-          "score_percent": 51.5,
+          "partial_credit_count": 68,
+          "zero_count": 33,
+          "mean_score_0_to_4": 2.066666666666667,
+          "score_percent": 51.66666666666667,
           "score_distribution": {
-            "0": 32,
-            "1": 38,
-            "2": 18,
+            "0": 33,
+            "1": 35,
+            "2": 20,
             "3": 13,
             "4": 49
           }
@@ -83,14 +83,14 @@
           "response_count": 60,
           "correct_count": 11,
           "incorrect_count": 49,
-          "partial_credit_count": 44,
-          "zero_count": 5,
-          "mean_score_0_to_4": 1.95,
-          "score_percent": 48.75,
+          "partial_credit_count": 43,
+          "zero_count": 6,
+          "mean_score_0_to_4": 1.9666666666666666,
+          "score_percent": 49.166666666666664,
           "score_distribution": {
-            "0": 5,
-            "1": 22,
-            "2": 15,
+            "0": 6,
+            "1": 19,
+            "2": 17,
             "3": 7,
             "4": 11
           }
@@ -99,14 +99,14 @@
           "response_count": 60,
           "correct_count": 11,
           "incorrect_count": 49,
-          "partial_credit_count": 44,
-          "zero_count": 5,
-          "mean_score_0_to_4": 1.95,
-          "score_percent": 48.75,
+          "partial_credit_count": 43,
+          "zero_count": 6,
+          "mean_score_0_to_4": 1.9666666666666666,
+          "score_percent": 49.166666666666664,
           "score_distribution": {
-            "0": 5,
-            "1": 22,
-            "2": 15,
+            "0": 6,
+            "1": 19,
+            "2": 17,
             "3": 7,
             "4": 11
           }
@@ -134,14 +134,14 @@
         "response_count": 50,
         "correct_count": 15,
         "incorrect_count": 35,
-        "partial_credit_count": 25,
-        "zero_count": 10,
+        "partial_credit_count": 24,
+        "zero_count": 11,
         "mean_score_0_to_4": 2.0,
         "score_percent": 50.0,
         "score_distribution": {
-          "0": 10,
-          "1": 15,
-          "2": 5,
+          "0": 11,
+          "1": 13,
+          "2": 6,
           "3": 5,
           "4": 15
         }
@@ -152,12 +152,12 @@
         "incorrect_count": 33,
         "partial_credit_count": 23,
         "zero_count": 10,
-        "mean_score_0_to_4": 2.06,
-        "score_percent": 51.5,
+        "mean_score_0_to_4": 2.08,
+        "score_percent": 52.0,
         "score_distribution": {
           "0": 10,
-          "1": 15,
-          "2": 4,
+          "1": 14,
+          "2": 5,
           "3": 4,
           "4": 17
         }
@@ -254,14 +254,14 @@
           "response_count": 20,
           "correct_count": 5,
           "incorrect_count": 15,
-          "partial_credit_count": 13,
-          "zero_count": 2,
+          "partial_credit_count": 12,
+          "zero_count": 3,
           "mean_score_0_to_4": 2.1,
           "score_percent": 52.5,
           "score_distribution": {
-            "0": 2,
-            "1": 7,
-            "2": 3,
+            "0": 3,
+            "1": 5,
+            "2": 4,
             "3": 3,
             "4": 5
           }
@@ -272,12 +272,12 @@
           "incorrect_count": 18,
           "partial_credit_count": 17,
           "zero_count": 1,
-          "mean_score_0_to_4": 1.65,
-          "score_percent": 41.25,
+          "mean_score_0_to_4": 1.7,
+          "score_percent": 42.5,
           "score_distribution": {
             "0": 1,
-            "1": 11,
-            "2": 4,
+            "1": 10,
+            "2": 5,
             "3": 2,
             "4": 2
           }
@@ -6904,8 +6904,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "It correctly notes that the static small-signal model does not describe the oscillating ring, but reaches the central wrong conclusion: that RX becomes much higher because devices are off much of the time. It misses the capacitive charging/discharging mechanism, which keeps RX on the order of the MOS on-resistance.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It correctly notes that the static diode-connected model does not describe an oscillating ring, but reaches the opposite conclusion from the key result: it claims RX becomes much higher because devices are off. It misses the capacitive switching mechanism, which gives RX ≈ 1/(3 f0 CL) and keeps it on the order of the static estimate.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -6965,10 +6965,10 @@
       "source_experiment": "2026-11-09-question-only-rerun",
       "scores": {
         "gpt_6_luna_max": {
-          "score_0_to_4": 1,
+          "score_0_to_4": 0,
           "is_full_credit": false,
-          "rationale": "It recognizes that oscillation invalidates the static small-signal picture, but misses the dominant capacitive charging/discharging mechanism and incorrectly infers supply resistance from instantaneous on-device gm; it also reverses the NMOS/PMOS states for high and low outputs.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "The answer misses the dominant capacitive charging mechanism and derives a spurious instantaneous gm-based resistance. It also reverses the NMOS/PMOS roles for high and low inverter outputs, making its central explanation fundamentally incorrect.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -6998,8 +6998,8 @@
       "attempt_count": 2,
       "active_score": {
         "policy": "gpt_6_luna_max",
-        "score_0_to_4": 1,
-        "score_percent": 25,
+        "score_0_to_4": 0,
+        "score_percent": 0,
         "is_full_credit": false
       }
     },
@@ -7030,8 +7030,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "It incorrectly concludes that the average supply resistance becomes much higher because devices are off much of the cycle. The key result is that capacitive charging sets RX, which remains on the order of the MOS on-resistance.",
-          "golden_solution_sha256": "41b3aba626dbabae7c16266607298d97003b7365b7c8eebf62086ccaef8b74fa",
+          "rationale": "It recognizes that the static diode-connected model no longer applies during oscillation, but incorrectly concludes that RX becomes much larger because devices are off part of the cycle. The answer misses the capacitive charging/discharging mechanism that sets the average resistance.",
+          "golden_solution_sha256": "821a637251c26617cff98a402290b85143c7f906dea7c0db0694707b2c79fde5",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7471,8 +7471,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 4,
           "is_full_credit": true,
-          "rationale": "Correctly states that wider M5/M6 initially strengthen regeneration and improve speed, while their added parasitic capacitance eventually limits or reverses the benefit, yielding an optimum width. Minor modeling and trade-off details do not change the conclusion.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Correctly identifies stronger cross-coupled PMOS regeneration versus added parasitic capacitance and explains the resulting initial speed improvement followed by degradation beyond an optimum width. This satisfies the golden solution’s full-credit rule.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7532,10 +7532,10 @@
       "source_experiment": "2026-11-09-question-only-rerun",
       "scores": {
         "gpt_6_luna_max": {
-          "score_0_to_4": 1,
+          "score_0_to_4": 2,
           "is_full_credit": false,
-          "rationale": "It correctly identifies M5/M6 as regenerative devices and notes that added capacitance can eventually limit speed, but it concludes that widening them initially degrades speed. The golden solution says their stronger regeneration initially dominates because their added parasitics are not yet the dominant node capacitance.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "Recognizes both increased regeneration transconductance and added capacitance, but incorrectly concludes capacitance always dominates and speed monotonically degrades. It misses the initial speed improvement and the optimum-width tradeoff.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7565,8 +7565,8 @@
       "attempt_count": 1,
       "active_score": {
         "policy": "gpt_6_luna_max",
-        "score_0_to_4": 1,
-        "score_percent": 25,
+        "score_0_to_4": 2,
+        "score_percent": 50,
         "is_full_credit": false
       }
     },
@@ -7595,10 +7595,10 @@
       "source_experiment": "2026-11-09-question-only-rerun",
       "scores": {
         "gpt_6_luna_max": {
-          "score_0_to_4": 1,
+          "score_0_to_4": 2,
           "is_full_credit": false,
-          "rationale": "It correctly identifies the cross-coupled PMOS devices and the competing gm and capacitance effects, but reaches the opposite conclusion: capacitance does not dominate initially, so widening M5/M6 initially improves speed before added capacitance limits the benefit.",
-          "golden_solution_sha256": "5eed0194a609e5504312082df6fe7d71e18f6abfa8d0ff1bc1936ac8f33e2388",
+          "rationale": "The answer identifies both stronger PMOS regeneration and added node capacitance, but concludes that widening makes the latch slower without recognizing the initial speed improvement or the non-monotonic tradeoff and optimum width.",
+          "golden_solution_sha256": "77922637bc28481746007075b30eb20bf1295a1ab3eba33f3bfc0d5351916322",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -7628,8 +7628,8 @@
       "attempt_count": 1,
       "active_score": {
         "policy": "gpt_6_luna_max",
-        "score_0_to_4": 1,
-        "score_percent": 25,
+        "score_0_to_4": 2,
+        "score_percent": 50,
         "is_full_credit": false
       }
     },
@@ -9361,8 +9361,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer claims CT monotonically improves phase noise by filtering tail noise and suppressing tail-node modulation. It misses the nonmonotonic effect, including the class-C improvement and at least one degradation mechanism such as flicker-noise upconversion or large-CT instability.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "The answer concludes that adding CT improves phase noise monotonically through tail-noise filtering. It misses the key non-monotonic behavior and class-C improvement regime, and incorrectly claims CT suppresses M1/M2 flicker-noise upconversion.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9424,8 +9424,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 2,
           "is_full_credit": false,
-          "rationale": "It mentions an optimum and a possible large-CT degradation, but only generically. It misses the key class-C peak-current improvement and Razavi’s actual degradation mechanisms, and incorrectly centers the explanation on shunting tail-device noise and suppressing flicker upconversion.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It mentions an optimum and a generic large-CT degradation, but misses the class-C current-efficiency improvement and Razavi’s key degradation mechanisms. Its main explanation instead treats tail-noise shunting as the dominant benefit and implies phase noise generally improves.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
@@ -9487,8 +9487,8 @@
         "gpt_6_luna_max": {
           "score_0_to_4": 1,
           "is_full_credit": false,
-          "rationale": "The answer concludes that CT lowers phase noise monotonically by filtering tail noise and increasing swing. It misses the nonmonotonic behavior, including class-C improvement and degradations such as flicker-noise upconversion or large-CT instability.",
-          "golden_solution_sha256": "30f6431c053d0ebf26268170667295ea7bd412e72a78ea0b3247e5803cbdfc8a",
+          "rationale": "It concludes that CT generally lowers phase noise by filtering tail noise and increasing tank swing, missing the nonmonotonic behavior, the class-C improvement regime, and the possible degradation mechanisms.",
+          "golden_solution_sha256": "d65f99acc1d653e258c765bc8644090f4c77b7a999b899ada06e505c03b4a952",
           "rubric_sha256": "7c95b8e3a1a51fcebb49a1ad05e777ad488f398109bed3af7814ed1709b67a54",
           "judge_model": "openai/gpt-6-luna"
         }
