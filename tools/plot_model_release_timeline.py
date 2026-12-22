@@ -52,6 +52,7 @@ PROVIDER_STYLE = {
 
 # Notable non-frontier models to label in addition to every overall & open-weights frontier point.
 EXTRA_LABEL_KEYS = {
+    "claude_opus_56",
     "gemini_4_neon",
     "gemini_helium",
     "claude_fable_52",

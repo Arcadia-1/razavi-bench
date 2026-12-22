@@ -2,6 +2,10 @@
 
 Notable changes to Razavi-Bench, newest first, by commit date.
 
+## 2026-12-22
+
+1. Reached the 100-model milestone (100 total models, 37 open-weights) with Anthropic's new 5.6 lineup: Claude Sonnet 5.6 (released 2026-12-21, `max`) at 98.5% (Part 1 100.0%, Part 2 96.3%), first overall (beating Gemini 4 Carbon at 98.3%), and Claude Opus 5.6 (released 2026-12-21, `max`) at 98.2% (Part 1 100.0%, Part 2 95.4%), third overall.
+
 ## 2026-12-20
 
 1. Backfilled six historical timeline models (98 total models, 37 open-weights): Pixtral Large 2502 (2025-02, open-weights, `default`) at 28.5% (Part 1 26.9%, Part 2 30.8%), Gemma 3 27B IT (2025-03-12, open-weights, `default`) at 24.0% (Part 1 19.7%, Part 2 30.4%), GLM 4.6V (2025-12-08, open-weights, `high`) at 41.7% (Part 1 40.3%, Part 2 43.8%), Claude Opus 4.6 (2026-02-04, `max`) at 62.0% (Part 1 68.9%, Part 2 51.7%), Qwen 3.5 397B A17B (2026-02-16, open-weights, `high`) at 75.2% (Part 1 85.6%, Part 2 59.6%, establishing the Feb 2026 open-weights frontier), and Grok 4.20 (2026-03-09, `high`) at 57.8% (Part 1 58.9%, Part 2 56.3%).
