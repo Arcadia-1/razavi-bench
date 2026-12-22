@@ -15,14 +15,14 @@
   <a href="https://github.com/Arcadia-1/razavi-bench/network/members"><img src="https://img.shields.io/github/forks/Arcadia-1/razavi-bench?style=flat-square&logo=github&color=475569" alt="GitHub Forks"></a>
   <a href="https://github.com/Arcadia-1/razavi-bench/commits/main"><img src="https://img.shields.io/github/last-commit/Arcadia-1/razavi-bench?style=flat-square&color=0c9f6e" alt="Last Commit"></a>
   <a href="https://razavi-bench.tokenzhang.com/#tasks"><img src="https://img.shields.io/badge/Tasks-50%20Multimodal-2563eb?style=flat-square" alt="50 Multimodal Tasks"></a>
-  <a href="https://razavi-bench.tokenzhang.com/#leaderboard"><img src="https://img.shields.io/badge/Status-Archived%20(100%20Models)-0f172a?style=flat-square" alt="Status: Archived (100 Models)"></a>
+  <a href="https://razavi-bench.tokenzhang.com/#leaderboard"><img src="https://img.shields.io/badge/Status-Complete%20(100%20Models)-0c9f6e?style=flat-square" alt="Status: Complete (100 Models)"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-Apache%202.0-64748b?style=flat-square" alt="Code License: Apache-2.0"></a>
 </p>
 
 ---
 
 > [!NOTE]
-> **Archived (December 2026):** Across 100 models over 2.5 years—from GPT-4o (29.2%, May 2024) to Claude Opus 5.6 (100.0%, Dec 2026)—Razavi-Bench has reached saturation and is no longer updated. The leaderboard remains online as a historical record, and the evaluation pipeline stays open for self-evaluation.
+> **Complete at 100 Models (December 2026):** Across 100 models over 2.5 years, Razavi-Bench has witnessed remarkable progress in analog circuit reasoning, rising from GPT-4o (29.2%, May 2024) to Claude Opus 5.6 (100.0%, Dec 2026). With 100 models evaluated and a perfect score reached, the leaderboard is now complete, and the evaluation pipeline remains open for self-evaluation.
 
 **Razavi-Bench** is an expert-curated benchmark for analog-design reasoning: 50 multimodal questions from Behzad Razavi's *Analog Design Experiments With AI* (Part 1: 30 questions, Part 2: 20), each with a circuit figure where needed and a curated golden answer under [`tasks/`](tasks/). The interactive leaderboard, every model answer, and the judge's scores are published on the [website](https://razavi-bench.tokenzhang.com), and the full methodology and analysis are in our [arXiv paper](https://arxiv.org/abs/2611.20935).
 
