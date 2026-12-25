@@ -22,7 +22,7 @@
 ---
 
 > [!NOTE]
-> **Complete at 100 Models (December 2026):** Across 100 models over 2.5 years, Razavi-Bench has witnessed remarkable progress in analog circuit reasoning, rising from GPT-4o (29.2%, May 2024) to Claude Opus 5.6 (100.0%, Dec 2026). With 100 models evaluated and a perfect score reached, the leaderboard is now complete, and the evaluation pipeline remains open for self-evaluation.
+> **Completed (December 2026):** Across 100 models and 2.5 years, scores have risen from 29.2% (GPT-4o) to 100.0% (Claude Opus 5.6), and the leaderboard is now final.
 
 **Razavi-Bench** is an expert-curated benchmark for analog-design reasoning: 50 multimodal questions from Behzad Razavi's *Analog Design Experiments With AI* (Part 1: 30 questions, Part 2: 20), each with a circuit figure where needed and a curated golden answer under [`tasks/`](tasks/). The interactive leaderboard, every model answer, and the judge's scores are published on the [website](https://razavi-bench.tokenzhang.com), and the full methodology and analysis are in our [arXiv paper](https://arxiv.org/abs/2611.20935).
 
