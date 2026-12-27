@@ -12,19 +12,14 @@
 
 <p align="center">
   <a href="https://github.com/Arcadia-1/razavi-bench/stargazers"><img src="https://img.shields.io/github/stars/Arcadia-1/razavi-bench?style=flat-square&logo=github&color=0f172a" alt="GitHub Stars"></a>
-  <a href="https://github.com/Arcadia-1/razavi-bench/network/members"><img src="https://img.shields.io/github/forks/Arcadia-1/razavi-bench?style=flat-square&logo=github&color=475569" alt="GitHub Forks"></a>
-  <a href="https://github.com/Arcadia-1/razavi-bench/commits/main"><img src="https://img.shields.io/github/last-commit/Arcadia-1/razavi-bench?style=flat-square&color=0c9f6e" alt="Last Commit"></a>
   <a href="https://razavi-bench.tokenzhang.com/#tasks"><img src="https://img.shields.io/badge/Tasks-50%20Multimodal-2563eb?style=flat-square" alt="50 Multimodal Tasks"></a>
-  <a href="https://razavi-bench.tokenzhang.com/#leaderboard"><img src="https://img.shields.io/badge/Status-Complete%20(100%20Models)-0c9f6e?style=flat-square" alt="Status: Complete (100 Models)"></a>
+  <a href="https://razavi-bench.tokenzhang.com/#leaderboard"><img src="https://img.shields.io/badge/Models-100%20(Complete)-0c9f6e?style=flat-square" alt="100 Models Complete"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-Apache%202.0-64748b?style=flat-square" alt="Code License: Apache-2.0"></a>
 </p>
 
 ---
 
-> [!NOTE]
-> **Completed (December 2026):** Across 100 models and 2.5 years, scores have risen from 29.2% (GPT-4o) to 100.0% (Claude Opus 5.6), and the leaderboard is now final.
-
-**Razavi-Bench** is an expert-curated benchmark for analog-design reasoning: 50 multimodal questions from Behzad Razavi's *Analog Design Experiments With AI* (Part 1: 30 questions, Part 2: 20), each with a circuit figure where needed and a curated golden answer under [`tasks/`](tasks/). The interactive leaderboard, every model answer, and the judge's scores are published on the [website](https://razavi-bench.tokenzhang.com), and the full methodology and analysis are in our [arXiv paper](https://arxiv.org/abs/2611.20935).
+**Razavi-Bench** is an expert-curated benchmark for analog circuit reasoning built from 50 multimodal questions in Behzad Razavi's *Analog Design Experiments With AI* (Part 1: 30, Part 2: 20), each with a schematic where needed and a curated golden answer under [`tasks/`](tasks/). **Completed (December 2026):** Across 100 models and 2.5 years, scores have risen from 29.2% (GPT-4o) to 100.0% (Claude Opus 5.6), and the [leaderboard](https://razavi-bench.tokenzhang.com) is now final; full methodology and analysis are in our [arXiv paper](https://arxiv.org/abs/2611.20935).
 
 <p align="center">
   <img src="docs/assets/direct_qa_score_vs_release_date.png" alt="Razavi-Bench score vs. model release date" width="900">
@@ -36,12 +31,10 @@ To evaluate a model yourself, see [`tools/README.md`](tools/README.md): one Open
 
 Each answer comes from a single request holding one user message and no system prompt. The message contains two parts:
 
-1. The task's `prompt` text in [`data/tasks.jsonl`](data/tasks.jsonl) — the `## Question` section of `tasks/<task>/instruction.md` and nothing else (no title, headings, figure numbers, or subfigure labels).
+1. The task's `prompt` text in [`data/tasks.jsonl`](data/tasks.jsonl): the `## Question` section of `tasks/<task>/instruction.md` and nothing else (no title, headings, figure numbers, or subfigure labels).
 2. The task's figure (`figures`) as a PNG image after the text. 46 tasks have one figure and 4 have none; each figure shows only the portion of the circuit the question asks about.
 
-The leaderboard evaluates every model at its highest reasoning effort, with `max_tokens` set to the model's output limit. An answer cut off at that limit is re-run; one cut off on every attempt is graded as returned. Every task is answered across three independent trials (150 answers total) with no tools, web access, reference answers, or prior feedback. GPT-6 Luna at maximum reasoning effort grades each answer on a 0–4 scale against the task's `golden_solution` and [`evaluation_rubric.md`](evaluation_rubric.md).
-
-[`tools/direct_qa_openrouter.py`](tools/direct_qa_openrouter.py) sends these exact requests. The question-only rerun artifacts are in [`experiments/2026-11-09-question-only-rerun`](experiments/2026-11-09-question-only-rerun).
+The leaderboard evaluates every model at its highest reasoning effort, with `max_tokens` set to the model's output limit. Every task is answered across three independent trials (150 answers total) with no tools, web access, reference answers, or prior feedback. GPT-6 Luna at maximum reasoning effort grades each answer on a 0–4 scale against the task's `golden_solution` and [`evaluation_rubric.md`](evaluation_rubric.md). [`tools/direct_qa_openrouter.py`](tools/direct_qa_openrouter.py) sends these exact requests.
 
 ### `data/tasks.jsonl`
 
